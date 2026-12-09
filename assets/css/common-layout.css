@@ -1,0 +1,17 @@
+/* Shared site chrome; independent of page-specific Bootstrap styles. */
+#kang-site-nav,#kang-site-footer{box-sizing:border-box;font-family:system-ui,'Malgun Gothic',sans-serif;line-height:1.5;text-align:left;letter-spacing:normal;width:100%;}
+#kang-site-nav *,#kang-site-footer *{box-sizing:border-box;}
+#kang-site-nav{background:#fff;border-bottom:1px solid #e0e8f3;position:relative;z-index:101;color:#12284e;}
+#kang-site-nav .ks-inner,#kang-site-footer .ks-inner{max-width:1190px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+#kang-site-nav a,#kang-site-footer a{text-decoration:none;white-space:nowrap;}
+#kang-site-nav .ks-brand{display:flex;align-items:center;gap:10px;color:#12284e;font-size:20px;font-weight:800;}
+#kang-site-nav .ks-brand img{width:48px;height:auto;margin:0;max-width:none;}
+#kang-site-nav .ks-links{display:flex;align-items:center;gap:2px;flex-wrap:wrap;}
+#kang-site-nav .ks-links a{display:block;padding:9px 8px;font-size:14px;font-weight:500;color:#314462;border-radius:6px;}
+#kang-site-nav .ks-links a:hover,#kang-site-nav .ks-links a[aria-current]{color:#0758b9;background:#edf5ff;}
+#kang-site-nav .ks-toggle{display:none;background:white;color:#12284e;border:1px solid #cbd5e1;border-radius:6px;padding:8px 12px;font:inherit;cursor:pointer;}
+#kang-site-footer{background:#102847;color:#d4e3f4;padding:20px 0;margin-top:32px;}
+#kang-site-footer .ks-inner{align-items:flex-start;flex-wrap:wrap;}
+#kang-site-footer strong{color:white;font-size:18px;}#kang-site-footer p{color:#b2c9df;font-size:13px;margin:5px 0;}#kang-site-footer .ks-links{display:flex;flex-wrap:wrap;gap:12px;}#kang-site-footer a{color:#d4e3f4;font-size:14px;}
+@media(max-width:1199px){#kang-site-nav .ks-inner{flex-wrap:wrap;}#kang-site-nav .ks-toggle{display:block;}#kang-site-nav .ks-links{display:none;width:100%;flex-direction:column;align-items:stretch;}#kang-site-nav .ks-links.ks-open{display:flex;}}
+@media(max-width:420px){#kang-site-nav .ks-brand{font-size:16px;}#kang-site-nav .ks-brand img{width:38px;}#kang-site-nav .ks-inner{padding:10px 12px;gap:8px;}}
