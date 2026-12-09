@@ -1,0 +1,10 @@
+/* Home-only responsive layout */
+.home .container {width:calc(100% - 48px);max-width:1440px;padding-left:0;padding-right:0;margin-inline:auto;}
+.home #kang-site-nav .ks-inner,.home #kang-site-footer .ks-inner{max-width:1480px;}
+.home .hero{text-align:left;color:#283950;padding:4.1rem 0 5.6rem;}
+.home .hero h1{font-size:clamp(2.2rem,3.6vw,3.65rem);}
+.home .hero p{max-width:760px;}.home .hero-media{height:clamp(240px,26vw,370px);}
+.home .pillars{margin-top:-2.8rem}.home .bottom{padding:3rem 0 0}.home .section{padding:3rem 0 0}.home main{padding-bottom:3rem;}
+.home .panel{background:#f7fafc;padding:1.6rem}.home .pub strong{font-size:1rem}.home .pub span{font-size:.87rem}.home .pub:last-child{padding-bottom:0}.home .panel h2{line-height:1.4}
+.home-project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.home-project{display:flex;flex-direction:column;gap:9px;padding:20px;border:1px solid var(--line);border-radius:14px;background:white;color:var(--navy);text-decoration:none;min-width:0}.home-project:hover{border-color:#91b4d7;background:#f8fbff}.home-project h3{font-size:1.12rem;line-height:1.45;margin:0}.home-project p{font-size:.92rem;color:var(--muted);margin:0;flex:1}.project-category{font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);font-weight:700}.project-meta{font-size:.8rem;color:var(--muted)}.home .tutorial img{height:170px;object-fit:contain}.home a:focus-visible{outline:3px solid #3277b8;outline-offset:3px}
+@media(max-width:767px){.home .container{width:calc(100% - 32px)}.home .hero{padding:2.5rem 0 4.6rem}.home-project-grid{grid-template-columns:1fr}.home .section,.home .bottom{padding-top:2rem}.home .panel{padding:1.2rem}.home .hero-media{height:240px}.home .hero h1{overflow-wrap:anywhere}}
