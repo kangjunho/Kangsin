@@ -3,7 +3,7 @@
   const base = new URL('../../', document.currentScript.src);
   const path = decodeURIComponent(location.pathname).slice(decodeURIComponent(base.pathname).length) || 'index.html';
   const tabs = [['Home','index.html'],['About','about.html'],['Members','members.html'],['Publications','publications.html'],['Research & Code','research-code.html'],['E-learning','e-learning.html'],['Bioinformatics Analysis','bioinformatics-analysis.html'],['Contact','contact.html']];
-  const active = /^(theory[/-]|transcriptomics\/|wgs\/|public\/|e-learning)/.test(path) ? 'e-learning.html' : path.startsWith('tools/') ? 'bioinformatics-analysis.html' : path === 'Highlighted_Publications.html' ? 'publications.html' : path.startsWith('index_') ? 'index.html' : path;
+  const active = path.startsWith('research/') ? 'research-code.html' : /^(theory[/-]|transcriptomics\/|wgs\/|public\/|e-learning)/.test(path) ? 'e-learning.html' : path.startsWith('tools/') ? 'bioinformatics-analysis.html' : path === 'Highlighted_Publications.html' ? 'publications.html' : path.startsWith('index_') ? 'index.html' : path;
   function links(isNav) {
     const box = document.createElement('div'); box.className='ks-links';
     for (const [label, target] of tabs) {
