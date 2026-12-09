@@ -1,0 +1,95 @@
+[
+  {
+    "id": "periodontitis-ecm",
+    "title": "Extracellular matrix remodeling in periodontitis",
+    "category": "Single-cell Transcriptomics",
+    "year": 2026,
+    "status": "Ongoing",
+    "access": "Public data",
+    "description": "Cell type-specific extracellular matrix remodeling using publicly available transcriptomic datasets and original study annotations.",
+    "tags": [
+      "Periodontitis",
+      "scRNA-seq",
+      "ECM",
+      "GEO",
+      "R"
+    ],
+    "page": "research/periodontitis-ecm/index.html",
+    "code": null,
+    "workflow": [
+      "Public scRNA-seq",
+      "Healthy",
+      "Periodontitis",
+      "ECM analysis"
+    ]
+  },
+  {
+    "id": "longitudinal-ad",
+    "title": "Longitudinal transcriptomic analysis of Alzheimer's disease",
+    "category": "Bulk Transcriptomics",
+    "year": 2026,
+    "status": "Ongoing",
+    "access": "Restricted data",
+    "description": "Paired transcriptomic analysis in relation to changes in amyloid burden and visceral adiposity.",
+    "tags": [
+      "RNA-seq",
+      "Centiloid",
+      "Longitudinal",
+      "R"
+    ],
+    "page": "research/longitudinal-ad/index.html",
+    "code": null,
+    "workflow": [
+      "Paired RNA-seq",
+      "Baseline",
+      "Follow-up",
+      "Longitudinal analysis"
+    ]
+  },
+  {
+    "id": "cosmx-rectal",
+    "title": "Spatial transcriptomics of regional response heterogeneity in rectal cancer after neoadjuvant treatment",
+    "category": "Spatial Transcriptomics",
+    "year": 2026,
+    "status": "In preparation",
+    "access": "Pending release",
+    "description": "This study investigates regional heterogeneity in treatment response within a single rectal cancer specimen using CosMx spatial transcriptomics, focusing on cellular composition, spatial organization, functional alterations, and cell–cell communication in the tumor microenvironment.",
+    "tags": [
+      "CosMx SMI",
+      "Tumor microenvironment",
+      "Spatial analysis",
+      "R"
+    ],
+    "page": "research/cosmx-rectal/index.html",
+    "code": "https://github.com/kangjunho/RectalCancer-CosMx",
+    "workflow": [
+      "CosMx SMI",
+      "Response",
+      "Non-response",
+      "Spatial comparison"
+    ]
+  },
+  {
+    "id": "geomx-cleft-palate",
+    "title": "Spatial transcriptomic analysis of cleft palate",
+    "category": "Spatial Transcriptomics",
+    "year": null,
+    "status": "In preparation",
+    "access": "Pending release",
+    "description": "A study-based tutorial on region-level expression analysis using GeoMx Digital Spatial Profiler.",
+    "tags": [
+      "GeoMx DSP",
+      "Cleft palate",
+      "AOI",
+      "R"
+    ],
+    "page": "research/geomx-cleft-palate/index.html",
+    "code": null,
+    "workflow": [
+      "GeoMx DSP",
+      "Tissue regions",
+      "AOI profiles",
+      "Regional expression analysis"
+    ]
+  }
+]
