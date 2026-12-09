@@ -1,32 +1,12 @@
 [
   {
-    "title": "APOC3 Promotes DGAT2-Dependent Triglyceride Accumulation in Hepatocytes During Early Metabolic Dysfunction",
-    "journal": "Biomolecules 16(4): 607",
-    "authors": "Thi Nhi Nguyen, Hye-Jeong Kim, Hye Min Shim, Junho Kang , Eun Young Ha, Hochan Cho, Jae-Hyung Park",
-    "role": "Co-author",
-    "date": "2026",
-    "doi": "",
-    "pmid": "",
-    "type": "Article"
-  },
-  {
-    "title": "Characterization of Korean Colorectal Cancer Reveals Novel Driver Gene and Clinically Relevant Mutations",
-    "journal": "MedComm 7(1): e70584",
-    "authors": "Junho Kang , Dong Min Lim, Young‐Joon Kim, Hyeran Shim, Tae‐You Kim, Kyu Joo Park, Sung‐Bum Kang, Chang Sik Yu, Jong Lyul Lee, Yeuni Yu",
+    "title": "Whole exome sequencing of primary tumors in papillary thyroid microcarcinoma with and without lymph node metastasis",
+    "journal": "Frontiers in Oncology 16: 1958032",
+    "authors": "Seungju Lee, Junho Kang, Miri Ryu, Hyun Yul Kim, Jieon Lee, Sun Min Lee, Seung Hwan Oh, Seongdo Jeong",
     "role": "First Author",
-    "date": "2026",
-    "doi": "",
-    "pmid": "",
-    "type": "Article"
-  },
-  {
-    "title": "Genomic insights into somatic mutations from occupational exposure to low-dose ionizing radiation",
-    "journal": "Scandinavian Journal of Work, Environment & Health",
-    "authors": "Kihun Kim, Junho Kang , Dong Min Lim, Seongjae Jang, Younghyun Lee, Yang Hee Lee, Hyo Jin Yoon, S Yang, Seung Hyun Kim, Dalnim Lee",
-    "role": "First Author",
-    "date": "2026",
-    "doi": "",
-    "pmid": "",
+    "date": "2026-11-18",
+    "doi": "10.3389/fonc.2026.1958032",
+    "pmid": "43128705",
     "type": "Article"
   },
   {
@@ -40,9 +20,39 @@
     "type": "Article"
   },
   {
+    "title": "Genomic insights into somatic mutations from occupational exposure to low-dose ionizing radiation",
+    "journal": "Scandinavian Journal of Work, Environment & Health",
+    "authors": "Kihun Kim, Junho Kang , Dong Min Lim, Seongjae Jang, Younghyun Lee, Yang Hee Lee, Hyo Jin Yoon, S Yang, Seung Hyun Kim, Dalnim Lee",
+    "role": "First Author",
+    "date": "2026-07-02",
+    "doi": "10.5271/sjweh.4317",
+    "pmid": "42390370",
+    "type": "Article"
+  },
+  {
     "title": "Peripheral blood transcriptomic biomarkers for predicting antidepressant response in major depressive disorder",
     "journal": "BMC psychiatry 26(1): 254",
     "authors": "Junho Kang , Nayeong Kong, Shin Kim, Hojun Lee",
+    "role": "First Author",
+    "date": "2026-02-17",
+    "doi": "10.1186/s12888-026-07893-6",
+    "pmid": "41703495",
+    "type": "Article"
+  },
+  {
+    "title": "APOC3 Promotes DGAT2-Dependent Triglyceride Accumulation in Hepatocytes During Early Metabolic Dysfunction",
+    "journal": "Biomolecules 16(4): 607",
+    "authors": "Thi Nhi Nguyen, Hye-Jeong Kim, Hye Min Shim, Junho Kang , Eun Young Ha, Hochan Cho, Jae-Hyung Park",
+    "role": "Co-author",
+    "date": "2026",
+    "doi": "",
+    "pmid": "",
+    "type": "Article"
+  },
+  {
+    "title": "Characterization of Korean Colorectal Cancer Reveals Novel Driver Gene and Clinically Relevant Mutations",
+    "journal": "MedComm 7(1): e70584",
+    "authors": "Junho Kang , Dong Min Lim, Young‐Joon Kim, Hyeran Shim, Tae‐You Kim, Kyu Joo Park, Sung‐Bum Kang, Chang Sik Yu, Jong Lyul Lee, Yeuni Yu",
     "role": "First Author",
     "date": "2026",
     "doi": "",
@@ -164,16 +174,6 @@
     "journal": "Frontiers in Aging Neuroscience 17: 1644988",
     "authors": "Ji Sun Lim, Soyoung Kwak, Mi-Hee Yu, Mee-Na Park, Hye Suk Baek, Junho Kang , Jeong-Ho Hong, Jin Kyung Kim, Hye Won Lee, Sang-Woo Lee",
     "role": "Co-author",
-    "date": "2025",
-    "doi": "",
-    "pmid": "",
-    "type": "Article"
-  },
-  {
-    "title": "Whole-Exome Sequencing Reveals Hippo Pathway Mutations as a Hallmark of Aggressive PTMC in Young Males",
-    "journal": "—",
-    "authors": "Seongdo Jeong, Junho Kang , Jieon Lee, Sun Min Lee, Seung Hwan Oh, Miri Ryu, Meehyun Lee, Seok-Kyung Kang, Hyun Yul Kim, Seungju Lee",
-    "role": "First Author",
     "date": "2025",
     "doi": "",
     "pmid": "",
@@ -435,16 +435,6 @@
     "authors": "Chang-Kyu Oh, Ji Wan Kang, Yoonsung Lee, Kyungjae Myung, Mihyang Ha, Junho Kang , Eun Jung Kwon, Youngjoo Kim, Sae-Ock Oh, Hye Jin Heo",
     "role": "Co-author",
     "date": "2020",
-    "doi": "",
-    "pmid": "",
-    "type": "Article"
-  },
-  {
-    "title": "Whole exome sequencing of primary tumors in papillary thyroid microcarcinoma with and without lymph node metastasis",
-    "journal": "Frontiers in Oncology 16: 1958032",
-    "authors": "Seungju Lee, Junho Kang, Miri Ryu, Hyun Yul Kim, Jieon Lee, Sun Min Lee, Seung Hwan Oh, Seongdo Jeong",
-    "role": "First Author",
-    "date": "2026",
     "doi": "",
     "pmid": "",
     "type": "Article"
