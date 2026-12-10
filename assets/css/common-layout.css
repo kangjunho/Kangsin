@@ -15,3 +15,14 @@
 #kang-site-footer strong{color:white;font-size:18px;}#kang-site-footer p{color:#b2c9df;font-size:13px;margin:5px 0;}#kang-site-footer .ks-links{display:flex;flex-wrap:wrap;gap:12px;}#kang-site-footer a{color:#d4e3f4;font-size:14px;}
 @media(max-width:1199px){#kang-site-nav .ks-inner{flex-wrap:wrap;}#kang-site-nav .ks-toggle{display:block;}#kang-site-nav .ks-links{display:none;width:100%;flex-direction:column;align-items:stretch;}#kang-site-nav .ks-links.ks-open{display:flex;}}
 @media(max-width:420px){#kang-site-nav .ks-brand{font-size:16px;}#kang-site-nav .ks-brand img{width:38px;}#kang-site-nav .ks-inner{padding:10px 12px;gap:8px;}}
+
+/* Shared responsive outer shell. Explicit narrow reading areas remain intact. */
+:root{--ks-max:1440px;--ks-gutter:32px;--ks-ink:#142b50;--ks-line:#dbe5ef;--ks-radius:14px}
+@media(max-width:991px){:root{--ks-gutter:24px}}
+@media(max-width:767px){:root{--ks-gutter:16px}}
+#kang-site-nav .ks-inner,#kang-site-footer .ks-inner{box-sizing:border-box;width:calc(100% - 2 * var(--ks-gutter))!important;max-width:var(--ks-max)!important;padding-inline:0!important;margin-inline:auto!important}
+body .container:not([style*="max-width"]),body .about-wrap,body .ms-wrap,body .pub-wrap,body.home .container{box-sizing:border-box;width:calc(100% - 2 * var(--ks-gutter))!important;max-width:var(--ks-max)!important;margin-inline:auto!important;padding-inline:0!important}
+body.ks-research-detail main{box-sizing:border-box;width:calc(100% - 2 * var(--ks-gutter));max-width:var(--ks-max);padding-inline:0}
+body .container.tool-content{max-width:1100px!important}
+#kang-site-nav .ks-brand{flex-shrink:0}
+@media(min-width:1200px){#kang-site-nav .ks-links{display:flex;flex-wrap:wrap}}

@@ -13,6 +13,7 @@
     } return box;
   }
   function init(){
+    if(path.startsWith("research/")) document.body.classList.add("ks-research-detail");
     const nav=document.getElementById('kang-site-nav'), footer=document.getElementById('kang-site-footer');
     if(nav){
       const inner=document.createElement('div'); inner.className='ks-inner';
