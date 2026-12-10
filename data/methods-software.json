@@ -1,0 +1,59 @@
+[
+  {
+    "id": "volcanokang",
+    "title": "VolcanoKang",
+    "type": "R Package",
+    "version": "0.1.1",
+    "category": "Visualization",
+    "description": "DEG 결과에서 Up/Down 유전자를 구분하고 Volcano plot을 생성하는 설치형 R 패키지입니다.",
+    "page": "tools/volcanokang.html",
+    "tags": [
+      "DEG",
+      "Volcano plot",
+      "R"
+    ]
+  },
+  {
+    "id": "volcano-plot-function",
+    "title": "Volcano Plot Function",
+    "type": "R Script",
+    "version": "",
+    "category": "Visualization",
+    "description": "패키지 설치 없이 source() 로 불러와 사용하는 단일 Volcano plot 함수입니다.",
+    "page": "tools/volcano-plot-function.html",
+    "tags": [
+      "DEG",
+      "Volcano plot",
+      "R"
+    ]
+  },
+  {
+    "id": "go-kegg-analysis",
+    "title": "GO & KEGG Analysis",
+    "type": "R Script",
+    "version": "",
+    "category": "Functional Analysis",
+    "description": "Human gene symbol을 변환하고 clusterProfiler로 GO·KEGG enrichment를 수행합니다.",
+    "page": "tools/go-kegg-analysis.html",
+    "tags": [
+      "GO",
+      "KEGG",
+      "Bioconductor"
+    ]
+  },
+  {
+    "id": "go-kegg-image",
+    "title": "GO & KEGG Image",
+    "type": "R Script",
+    "version": "",
+    "category": "Visualization",
+    "description": "GO, KEGG 또는 STRING 결과를 Count와 FDR 기반 dot plot으로 시각화합니다.",
+    "page": "tools/go-kegg-image.html",
+    "tags": [
+      "GO",
+      "KEGG",
+      "STRING",
+      "Dot plot"
+    ]
+  }
+]
