@@ -26,3 +26,11 @@ body.ks-research-detail main{box-sizing:border-box;width:calc(100% - 2 * var(--k
 body .container.tool-content{max-width:1100px!important}
 #kang-site-nav .ks-brand{flex-shrink:0}
 @media(min-width:1200px){#kang-site-nav .ks-links{display:flex;flex-wrap:wrap}}
+
+/* Sticky footer: normal document flow, never overlays content. */
+html:has(body > #kang-site-footer){min-height:100%;}
+body:has(> #kang-site-footer){min-height:100vh!important;min-height:100dvh!important;height:auto!important;display:flex!important;flex-direction:column!important;margin:0!important;}
+body > #kang-site-nav,body > #kang-site-footer{flex-shrink:0;}
+body > #kang-site-footer{margin-top:auto!important;position:static!important;}
+body > #kang-site-footer::before{content:none;}
+body:has(> #kang-site-footer) > main{flex:1 0 auto;}
