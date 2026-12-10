@@ -21,7 +21,8 @@
       "Healthy",
       "Periodontitis",
       "ECM analysis"
-    ]
+    ],
+    "description_ko": "공개 전사체 데이터와 원 연구의 세포 주석을 활용하여 세포 유형별 세포외기질 재구성을 분석합니다."
   },
   {
     "id": "longitudinal-ad",
@@ -44,7 +45,8 @@
       "Baseline",
       "Follow-up",
       "Longitudinal analysis"
-    ]
+    ],
+    "description_ko": "아밀로이드 축적량 및 내장지방 변화와 관련된 대응표본 전사체 분석을 수행합니다."
   },
   {
     "id": "cosmx-rectal",
@@ -67,7 +69,8 @@
       "Response",
       "Non-response",
       "Spatial comparison"
-    ]
+    ],
+    "description_ko": "CosMx 공간전사체를 활용하여 동일 직장암 조직 내 치료 반응의 지역적 이질성을 분석하며, 종양 미세환경의 세포 구성, 공간 구조, 기능 변화 및 세포 간 상호작용에 초점을 둡니다."
   },
   {
     "id": "geomx-cleft-palate",
@@ -90,6 +93,7 @@
       "Tissue regions",
       "AOI profiles",
       "Regional expression analysis"
-    ]
+    ],
+    "description_ko": "GeoMx Digital Spatial Profiler를 활용한 조직 영역별 발현 분석 실습입니다."
   }
 ]

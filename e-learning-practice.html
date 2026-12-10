@@ -1,20 +1,21 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-9S41Y6NWFB"></script>
-  <script>
+<!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-9S41Y6NWFB"></script>
+<script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-9S41Y6NWFB');
   </script>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bioinformatics Hands-on - Kang's Bioinformatics</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css" />
-  <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bioinformatics Hands-on - Kang's Bioinformatics</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<link href="assets/css/style.css" rel="stylesheet"/>
+<style>
     /* 카드 */
     .tab-content .card{margin:10px;cursor:pointer;transition:transform .3s ease}
     .tab-content .card:hover{transform:translateY(-5px)}
@@ -40,167 +41,156 @@
       box-shadow:0 0 0 .15rem rgba(13,110,253,.15); /* 활성 표시 */
     }
   </style>
-<link rel="stylesheet" href="assets/css/common-layout.css">
-<script defer src="assets/js/common-layout.js"></script>
+<link href="assets/css/common-layout.css" rel="stylesheet"/>
+<script defer="" src="assets/js/common-layout.js"></script>
 </head>
 <body>
-<nav id="kang-site-nav" aria-label="Main navigation"><div class="ks-inner"><div class="ks-links ks-open"><a href="index.html">Home</a> <a href="about.html">About</a>  <a href="publications.html">Publications</a> <a href="research-code.html">Research &amp; Code</a> <a href="e-learning.html">E-learning</a> <a href="bioinformatics-analysis.html">Bioinformatics Analysis</a> <a href="contact.html">Contact</a></div></div></nav>
-
-  <!-- Navigation -->
-  
-
-  <!-- E-learning Section -->
-  <section class="py-5">
-    <div class="container">
-      <div class="text-center mb-4">
-        <span class="badge text-bg-primary mb-2">HANDS-ON</span>
-        <h1>Bioinformatics Hands-on</h1>
-        <p>Practice reproducible workflows for Genomics, Transcriptomics, Public Data, and Microbiomics.</p>
-      </div>
-
-      <!-- Tabs -->
-      <ul class="nav nav-pills mb-4 justify-content-center" id="eLearningTabs" role="tablist">
-        <li class="nav-item"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#genomics" type="button">Genomics</button></li>
-        <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#transcriptomics" type="button">Transcriptomics</button></li>
-        <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#public" type="button">Public data analysis</button></li>
-        <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#microbiomics" type="button">Microbiomics</button></li>
-      </ul>
-
-      <!-- Tab Content -->
-      <div class="tab-content">
-        <!-- Genomics -->
-        <div class="tab-pane fade show active" id="genomics" role="tabpanel">
-          <div class="row justify-content-center">
-            <!-- Somatic Mutation Calling (Hands-on) -->
-            <div class="col-md-8 col-lg-6">
-              <div class="card h-100">
-                <img src="assets/images/variant_calling.png" class="card-img-top" alt="Somatic Mutation Calling" />
-                <div class="card-body">
-                  <h5 class="card-title">Somatic Mutation Calling (Hands-on)</h5>
-                  <p class="card-text">FASTQ → Trimming → Alignment → <b>Somatic</b> Variant Calling → Annotation 실습 강의.</p>
-                  <a href="wgs/index.html" class="btn btn-primary">Start Course</a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Transcriptomics -->
-        <div class="tab-pane fade" id="transcriptomics" role="tabpanel">
-          <div class="row">
-            <!-- Microarray -->
-            <div class="col-md-4">
-              <div class="card h-100">
-                <img src="assets/images/transcriptomics_microarray.jpg" alt="Microarray" class="card-img-top" />
-                <div class="card-body">
-                  <h5 class="card-title">Microarray</h5>
-                  <p class="card-text">Normalization(RMA/quantile), QC, differential expression(Limma) 실습.</p>
-                  <a href="transcriptomics/microarray/index.html" class="btn btn-primary">Open</a>
-                </div>
-              </div>
-            </div>
-            <!-- RNA-seq (bulk) -->
-            <div class="col-md-4">
-              <div class="card h-100">
-                <img src="assets/images/transcriptomics_rnaseq.jpg" alt="RNA-seq" class="card-img-top" />
-                <div class="card-body">
-                  <h5 class="card-title">RNA-seq (Bulk)</h5>
-                  <p class="card-text">QC/trim → 정렬·정량(STAR/Salmon) → DESeq2/edgeR → 기능분석(GSEA).</p>
-                  <a href="transcriptomics/rnaseq/index.html" class="btn btn-primary">Open</a>
-                </div>
-              </div>
-            </div>
-            <!-- Single-cell RNA-seq -->
-            <div class="col-md-4">
-              <div class="card h-100">
-                <img src="assets/images/transcriptomics_scrna.png" alt="Single-cell RNA-seq" class="card-img-top" />
-                <div class="card-body">
-                  <h5 class="card-title">Single-cell RNA-seq</h5>
-                  <p class="card-text">Seurat/Scanpy: QC → 정규화 → 차원축소 → 클러스터링 → 마커 탐색.</p>
-                  <a href="transcriptomics/scrna/index.html" class="btn btn-primary">Open</a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Public data analysis -->
-        <div class="tab-pane fade" id="public" role="tabpanel">
-          <div class="row">
-            <!-- TCGA -->
-            <div class="col-md-4">
-              <div class="card h-100">
-                <img src="assets/images/tcga.png" alt="TCGA" class="card-img-top" />
-                <div class="card-body">
-                  <h5 class="card-title">TCGA</h5>
-                  <p class="card-text">GDC/TCGAbiolinks로 임상·오믹스 다운로드 → 전처리/생존분석/서브타입 분석.</p>
-                  <a href="public/tcga/index.html" class="btn btn-primary">Open</a>
-                </div>
-              </div>
-            </div>
-            <!-- GEO -->
-            <div class="col-md-4">
-              <div class="card h-100">
-                <img src="assets/images/geo.png" alt="GEO" class="card-img-top" />
-                <div class="card-body">
-                  <h5 class="card-title">GEO</h5>
-                  <p class="card-text">GEOquery/SRAtools로 데이터 획득 → 재현 분석 파이프라인(마이크로어레이·RNA-seq).</p>
-                  <a href="public/geo/index.html" class="btn btn-primary">Open</a>
-                </div>
-              </div>
-            </div>
-            <!-- ADNI -->
-            <div class="col-md-4">
-              <div class="card h-100">
-                <img src="assets/images/adni.png" alt="ADNI" class="card-img-top" />
-                <div class="card-body">
-                  <h5 class="card-title">ADNI</h5>
-                  <p class="card-text">MRI·임상 지표 처리 → 통계/머신러닝 워크플로우(예: 진단/예후 모델).</p>
-                  <a href="public/adni/index.html" class="btn btn-primary">Open</a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Microbiomics -->
-        <div class="tab-pane fade" id="microbiomics" role="tabpanel">
-          <div class="row">
-            <!-- 16S rRNA -->
-            <div class="col-md-6">
-              <div class="card h-100">
-                <img src="assets/images/micro_16s.png" alt="16S rRNA" class="card-img-top" />
-                <div class="card-body">
-                  <h5 class="card-title">16S rRNA</h5>
-                  <p class="card-text">QIIME2/DADA2: ASV 생성 → 다양성 지표 → 차등 풍부도 분석.</p>
-                  <a href="microbiome/16s/index.html" class="btn btn-primary">Open</a>
-                </div>
-              </div>
-            </div>
-            <!-- Whole genome shotgun -->
-            <div class="col-md-6">
-              <div class="card h-100">
-                <img src="assets/images/micro_wgs.png" alt="Metagenomic WGS" class="card-img-top" />
-                <div class="card-body">
-                  <h5 class="card-title">Whole genome shotgun</h5>
-                  <p class="card-text">메타지놈 정렬/분류(Kraken/MetaPhlAn) → 기능·경로 분석(HUMAnN 등).</p>
-                  <a href="microbiome/wgs/index.html" class="btn btn-primary">Open</a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div><!-- /.tab-content -->
-      <div class="d-flex justify-content-between mt-5">
-        <a class="btn btn-outline-secondary" href="e-learning.html">← E-learning</a>
-        <a class="btn btn-outline-primary" href="e-learning-theory.html">Review Theory</a>
-      </div>
-    </div>
-  </section>
-
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-
-<footer id="kang-site-footer"><div class="ks-inner"><div><strong>Kang's Bioinformatics</strong></div><div class="ks-links"><a href="index.html">Home</a> <a href="about.html">About</a>  <a href="publications.html">Publications</a> <a href="research-code.html">Research &amp; Code</a> <a href="e-learning.html">E-learning</a> <a href="bioinformatics-analysis.html">Bioinformatics Analysis</a> <a href="contact.html">Contact</a></div></div></footer>
+<nav aria-label="Main navigation" id="kang-site-nav"><div class="ks-inner"><div class="ks-links ks-open"><a href="index.html">Home</a> <a href="about.html">About</a> <a href="publications.html">Publications</a> <a href="research-code.html">Research &amp; Code</a> <a href="e-learning.html">E-learning</a> <a href="bioinformatics-analysis.html">Bioinformatics Analysis</a> <a href="contact.html">Contact</a></div></div></nav>
+<!-- Navigation -->
+<!-- E-learning Section -->
+<section class="py-5">
+<div class="container">
+<div class="text-center mb-4">
+<span class="badge text-bg-primary mb-2">HANDS-ON</span>
+<h1>Bioinformatics Hands-on<span class="ks-ko" lang="ko">생물정보학 분석 실습</span></h1>
+<p>Practice reproducible workflows for Genomics, Transcriptomics, Public Data, and Microbiomics.</p><p class="ks-ko" lang="ko">유전체, 전사체, 공개데이터 및 미생물군 분석의 재현 가능한 워크플로를 실습합니다.</p>
+</div>
+<!-- Tabs -->
+<ul class="nav nav-pills mb-4 justify-content-center" id="eLearningTabs" role="tablist">
+<li class="nav-item"><button class="nav-link active" data-bs-target="#genomics" data-bs-toggle="pill" type="button">Genomics</button></li>
+<li class="nav-item"><button class="nav-link" data-bs-target="#transcriptomics" data-bs-toggle="pill" type="button">Transcriptomics</button></li>
+<li class="nav-item"><button class="nav-link" data-bs-target="#public" data-bs-toggle="pill" type="button">Public data analysis</button></li>
+<li class="nav-item"><button class="nav-link" data-bs-target="#microbiomics" data-bs-toggle="pill" type="button">Microbiomics</button></li>
+</ul>
+<!-- Tab Content -->
+<div class="tab-content">
+<!-- Genomics -->
+<div class="tab-pane fade show active" id="genomics" role="tabpanel">
+<div class="row justify-content-center">
+<!-- Somatic Mutation Calling (Hands-on) -->
+<div class="col-md-8 col-lg-6">
+<div class="card h-100">
+<img alt="Somatic Mutation Calling" class="card-img-top" src="assets/images/variant_calling.png"/>
+<div class="card-body">
+<h5 class="card-title">Somatic Mutation Calling (Hands-on)</h5>
+<p class="card-text">FASTQ → Trimming → Alignment → <b>Somatic</b> Variant Calling → Annotation 실습 강의.</p>
+<a class="btn btn-primary" href="wgs/index.html">Start Course</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Transcriptomics -->
+<div class="tab-pane fade" id="transcriptomics" role="tabpanel">
+<div class="row">
+<!-- Microarray -->
+<div class="col-md-4">
+<div class="card h-100">
+<img alt="Microarray" class="card-img-top" src="assets/images/transcriptomics_microarray.jpg"/>
+<div class="card-body">
+<h5 class="card-title">Microarray</h5>
+<p class="card-text">Normalization(RMA/quantile), QC, differential expression(Limma) 실습.</p>
+<a class="btn btn-primary" href="transcriptomics/microarray/index.html">Open</a>
+</div>
+</div>
+</div>
+<!-- RNA-seq (bulk) -->
+<div class="col-md-4">
+<div class="card h-100">
+<img alt="RNA-seq" class="card-img-top" src="assets/images/transcriptomics_rnaseq.jpg"/>
+<div class="card-body">
+<h5 class="card-title">RNA-seq (Bulk)</h5>
+<p class="card-text">QC/trim → 정렬·정량(STAR/Salmon) → DESeq2/edgeR → 기능분석(GSEA).</p>
+<a class="btn btn-primary" href="transcriptomics/rnaseq/index.html">Open</a>
+</div>
+</div>
+</div>
+<!-- Single-cell RNA-seq -->
+<div class="col-md-4">
+<div class="card h-100">
+<img alt="Single-cell RNA-seq" class="card-img-top" src="assets/images/transcriptomics_scrna.png"/>
+<div class="card-body">
+<h5 class="card-title">Single-cell RNA-seq</h5>
+<p class="card-text">Seurat/Scanpy: QC → 정규화 → 차원축소 → 클러스터링 → 마커 탐색.</p>
+<a class="btn btn-primary" href="transcriptomics/scrna/index.html">Open</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Public data analysis -->
+<div class="tab-pane fade" id="public" role="tabpanel">
+<div class="row">
+<!-- TCGA -->
+<div class="col-md-4">
+<div class="card h-100">
+<img alt="TCGA" class="card-img-top" src="assets/images/tcga.png"/>
+<div class="card-body">
+<h5 class="card-title">TCGA</h5>
+<p class="card-text">GDC/TCGAbiolinks로 임상·오믹스 다운로드 → 전처리/생존분석/서브타입 분석.</p>
+<a class="btn btn-primary" href="public/tcga/index.html">Open</a>
+</div>
+</div>
+</div>
+<!-- GEO -->
+<div class="col-md-4">
+<div class="card h-100">
+<img alt="GEO" class="card-img-top" src="assets/images/geo.png"/>
+<div class="card-body">
+<h5 class="card-title">GEO</h5>
+<p class="card-text">GEOquery/SRAtools로 데이터 획득 → 재현 분석 파이프라인(마이크로어레이·RNA-seq).</p>
+<a class="btn btn-primary" href="public/geo/index.html">Open</a>
+</div>
+</div>
+</div>
+<!-- ADNI -->
+<div class="col-md-4">
+<div class="card h-100">
+<img alt="ADNI" class="card-img-top" src="assets/images/adni.png"/>
+<div class="card-body">
+<h5 class="card-title">ADNI</h5>
+<p class="card-text">MRI·임상 지표 처리 → 통계/머신러닝 워크플로우(예: 진단/예후 모델).</p>
+<a class="btn btn-primary" href="public/adni/index.html">Open</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Microbiomics -->
+<div class="tab-pane fade" id="microbiomics" role="tabpanel">
+<div class="row">
+<!-- 16S rRNA -->
+<div class="col-md-6">
+<div class="card h-100">
+<img alt="16S rRNA" class="card-img-top" src="assets/images/micro_16s.png"/>
+<div class="card-body">
+<h5 class="card-title">16S rRNA</h5>
+<p class="card-text">QIIME2/DADA2: ASV 생성 → 다양성 지표 → 차등 풍부도 분석.</p>
+<a class="btn btn-primary" href="microbiome/16s/index.html">Open</a>
+</div>
+</div>
+</div>
+<!-- Whole genome shotgun -->
+<div class="col-md-6">
+<div class="card h-100">
+<img alt="Metagenomic WGS" class="card-img-top" src="assets/images/micro_wgs.png"/>
+<div class="card-body">
+<h5 class="card-title">Whole genome shotgun</h5>
+<p class="card-text">메타지놈 정렬/분류(Kraken/MetaPhlAn) → 기능·경로 분석(HUMAnN 등).</p>
+<a class="btn btn-primary" href="microbiome/wgs/index.html">Open</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div><!-- /.tab-content -->
+<div class="d-flex justify-content-between mt-5">
+<a class="btn btn-outline-secondary" href="e-learning.html">← E-learning</a>
+<a class="btn btn-outline-primary" href="e-learning-theory.html">Review Theory</a>
+</div>
+</div>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<footer id="kang-site-footer"><div class="ks-inner"><div><strong>Kang's Bioinformatics</strong></div><div class="ks-links"><a href="index.html">Home</a> <a href="about.html">About</a> <a href="publications.html">Publications</a> <a href="research-code.html">Research &amp; Code</a> <a href="e-learning.html">E-learning</a> <a href="bioinformatics-analysis.html">Bioinformatics Analysis</a> <a href="contact.html">Contact</a></div></div></footer>
 </body>
 </html>

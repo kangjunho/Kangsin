@@ -34,3 +34,7 @@ body > #kang-site-nav,body > #kang-site-footer{flex-shrink:0;}
 body > #kang-site-footer{margin-top:auto!important;position:static!important;}
 body > #kang-site-footer::before{content:none;}
 body:has(> #kang-site-footer) > main{flex:1 0 auto;}
+
+/* Bilingual explanatory text */
+.ks-ko { display:block; font-size:.88em; line-height:1.65; font-weight:400; color:#52677f; margin:.25rem 0 .65rem; letter-spacing:normal; }
+h1>.ks-ko,h2>.ks-ko,h3>.ks-ko,h4>.ks-ko {font-size:.62em;}
