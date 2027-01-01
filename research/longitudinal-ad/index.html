@@ -1,3 +1,67 @@
 <!DOCTYPE html>
 
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Longitudinal transcriptomic analysis of Alzheimer's disease | Kangsin</title><link href="../../assets/css/research-tutorial.css" rel="stylesheet"/><link href="../../assets/css/common-layout.css" rel="stylesheet"/><script defer="" src="../../assets/js/analytics.js"></script><script defer="" src="../../assets/js/common-layout.js"></script></head><body><nav aria-label="Main navigation" id="kang-site-nav"><div class="ks-inner"><div class="ks-links ks-open"><a href="../../index.html">Home</a> <a href="../../about.html">About</a> <a href="../../publications.html">Publications</a> <a href="../../research-code.html">Research &amp; Code</a> <a href="../../e-learning.html">E-learning</a> <a href="../../bioinformatics-analysis.html">Bioinformatics Analysis</a> <a href="../../contact.html">Contact</a></div></div></nav><main><a href="../../research-code.html">← Research &amp; Code</a><header class="intro"><p>Bulk Transcriptomics</p><p class="ks-ko" lang="ko">벌크 전사체 분석</p><h1>Longitudinal transcriptomic analysis of Alzheimer's disease</h1><p class="status">Ongoing · Restricted data · Working project title</p></header><div class="layout"><aside aria-label="Tutorial contents"><h2>Contents</h2><a href="#chapter-00">00. Study overview</a><a href="#chapter-01">01. Environment setup</a><a href="#chapter-02">02. Data access &amp; download</a><a href="#chapter-03">03. Preprocessing &amp; QC</a><a href="#chapter-04">04. Paired analysis design</a><a href="#chapter-05">05. Main figures</a><a href="#chapter-06">06. Supplementary figures &amp; tables</a><a href="#chapter-07">07. Source code &amp; citation</a></aside><div><section id="chapter-00"><h2>00. Study overview<span class="ks-ko" lang="ko">연구 개요</span></h2><p class="status">Paired transcriptomic analysis in relation to changes in amyloid burden and visceral adiposity.</p><p class="ks-ko" lang="ko">아밀로이드 축적량 및 내장지방 변화와 관련된 대응표본 전사체 분석을 수행합니다.</p></section><section id="chapter-01"><h2>01. Environment setup<span class="ks-ko" lang="ko">분석 환경 설정</span></h2><p class="status">R environment and package versions will be documented as the workflow is finalized.</p><p class="ks-ko" lang="ko">분석 과정이 확정되면 R 환경 및 패키지 버전을 문서화할 예정입니다.</p></section><section id="chapter-02"><h2>02. Data access &amp; download<span class="ks-ko" lang="ko">데이터 접근 및 다운로드</span></h2><p class="status">Patient-level data are not provided on this site. Access requires appropriate approval.</p><p class="ks-ko" lang="ko">환자 단위 데이터는 본 사이트에서 제공하지 않으며 접근에는 적절한 승인이 필요합니다.</p></section><section id="chapter-03"><h2>03. Preprocessing &amp; QC<span class="ks-ko" lang="ko">전처리 및 품질 관리</span></h2><p class="status">Workflow documentation in preparation.</p><p class="ks-ko" lang="ko">분석 과정 문서 준비 중입니다.</p></section><section id="chapter-04"><h2>04. Paired analysis design<span class="ks-ko" lang="ko">대응표본 분석 설계</span></h2><p class="status">Compare paired baseline and follow-up profiles; assess associations with longitudinal clinical changes.</p><p class="ks-ko" lang="ko">기저 시점과 추적 시점의 대응표본 발현 양상을 비교하고 종단적 임상 변화와의 연관성을 평가합니다.</p></section><section id="chapter-05"><h2>05. Main figures<span class="ks-ko" lang="ko">주요 Figure</span></h2><p class="status">Figures are not yet available.</p><p class="ks-ko" lang="ko">Figure는 아직 제공되지 않습니다.</p><div class="lesson-template"><div>Objective</div><div>Input data</div><div>Analysis strategy</div><div>R code</div><div>Expected output</div><div>Interpretation</div><div>Downloads</div></div></section><section id="chapter-06"><h2>06. Supplementary figures &amp; tables<span class="ks-ko" lang="ko">보충 Figure 및 표</span></h2><p class="status">Supplementary materials in preparation.</p><p class="ks-ko" lang="ko">보충 자료 준비 중입니다.</p></section><section id="chapter-07"><h2>07. Source code &amp; citation<span class="ks-ko" lang="ko">소스 코드 및 인용 정보</span></h2><p class="status">No downloadable scripts or formal citation are available yet.</p><p class="ks-ko" lang="ko">다운로드 가능한 스크립트 및 공식 인용 정보는 아직 제공되지 않습니다.</p></section></div></div></main><footer id="kang-site-footer"><div class="ks-inner"><div><strong>Kang's Bioinformatics</strong></div><div class="ks-links"><a href="../../index.html">Home</a> <a href="../../about.html">About</a> <a href="../../publications.html">Publications</a> <a href="../../research-code.html">Research &amp; Code</a> <a href="../../e-learning.html">E-learning</a> <a href="../../bioinformatics-analysis.html">Bioinformatics Analysis</a> <a href="../../contact.html">Contact</a></div></div></footer></body></html>
+<html lang="ko"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Longitudinal transcriptomic analysis of Alzheimer's disease | Kangsin</title><link href="../../assets/css/research-tutorial.css" rel="stylesheet"/><link href="../../assets/css/common-layout.css" rel="stylesheet"/><script defer="" src="../../assets/js/analytics.js"></script><script defer="" src="../../assets/js/common-layout.js"></script><style>
+main{word-break:keep-all;overflow-wrap:anywhere}.layout>*{min-width:0}
+.intro{margin-top:18px}.intro h1{margin:.35em 0}.intro p{margin:0}
+.adnote{border-left:4px solid #08796f;background:#eef9f6;padding:14px 18px}
+.layout h3{margin-top:1.6em}.layout table{width:100%;border-collapse:collapse;text-align:center;font-variant-numeric:tabular-nums}
+.layout th,.layout td{padding:12px 4px;border-bottom:1px solid #dce5ef}
+.layout thead{background:#edf5ff}.layout td:last-child{color:#086860;font-weight:700}
+.layout pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#12284e;color:white;padding:18px;border-radius:10px;line-height:1.7}
+.layout summary{cursor:pointer;color:#0758b9;font-weight:600;padding:10px 0}
+.layout details{border-top:1px solid #dce5ef;margin-top:16px}
+@media(max-width:520px){main{padding:24px 16px}.intro{padding:16px}.layout table{font-size:.88rem}}
+</style></head><body><nav aria-label="Main navigation" id="kang-site-nav"><div class="ks-inner"><div class="ks-links ks-open"><a href="../../index.html">Home</a> <a href="../../about.html">About</a> <a href="../../publications.html">Publications</a> <a href="../../research-code.html">Research &amp; Code</a> <a href="../../e-learning.html">E-learning</a> <a href="../../bioinformatics-analysis.html">Bioinformatics Analysis</a> <a href="../../contact.html">Contact</a></div></div></nav><main><a href="../../research-code.html">← Research &amp; Code</a><header class="intro">
+<p class="status">혈액 전사체 분석 · Chapter 00</p>
+<h1>알츠하이머병 종단 전사체 연구</h1>
+<p lang="en">Longitudinal transcriptomic analysis of Alzheimer's disease</p>
+</header>
+<div class="layout"><aside aria-label="이 장의 목차"><h2>연구 개요</h2>
+<a href="#chapter-00">연구 질문</a>
+<a href="#visits">두 시점의 역할</a>
+<a href="#example">모의 자료로 변화량 계산하기</a>
+<a href="#practice">R로 직접 확인하기</a>
+<a href="#plan">이후 분석 순서</a>
+</aside><div>
+<section id="chapter-00">
+<h2>처음 채취한 혈액에서 이후의 변화를 예측할 수 있을까?</h2>
+<p>두 사람이 추적 검사에서 같은 아밀로이드 PET 수치를 보였습니다. 한 사람은 처음부터 그 수준이었고, 다른 사람은 첫 검사 이후 수치가 올랐습니다. 마지막 검사 결과만 갖고 두 사람의 경과를 구분할 수 있을까요?</p>
+<p>이 장에서는 같은 사람을 여러 시점에 관찰하는 <strong>종단 연구</strong>를 설계합니다. 첫 방문에서 측정한 혈액 유전자 발현량과 이후 뇌 아밀로이드 축적량의 변화가 어떤 관련이 있는지 살펴보는 것이 목표입니다.</p>
+<p class="adnote"><strong>교육용 모의 자료</strong><br>이 장의 인물과 수치는 계산 원리를 설명하기 위해 임의로 만들었습니다. 실제 참여자 자료, 유전자 목록, 미출판 분석 결과는 공개하지 않습니다.</p>
+</section>
+<section id="visits"><h2>두 시점의 역할을 구분하기</h2>
+<p>이 예제에서는 두 방문 사이의 간격이 모두 같다고 가정합니다. 아밀로이드 PET 결과를 나타내는 척도인 센틸로이드(Centiloid)를 CL로 표기합니다.</p>
+<div class="lesson-template"><div><strong>첫 방문 · 기저 시점</strong><p>혈액 RNA-seq으로 유전자 발현량을 측정하고 첫 PET 수치(CL₁)를 기록합니다.</p></div>
+<div><strong>두 번째 방문 · 추적 시점</strong><p>같은 사람의 PET 수치(CL₂)를 다시 기록합니다. 두 방문을 참여자 ID로 연결합니다.</p></div></div>
+<p>혈액만으로 예측하는 모형에는 첫 방문의 혈액 발현량만 입력합니다. 두 PET 수치는 나중에 예측이 얼마나 정확했는지 평가할 때 필요한 변화량을 계산하는 데 씁니다.</p>
+</section>
+<section id="example"><h2>같은 추적값, 다른 변화량</h2>
+<p class="adnote"><strong>ΔCL = 추적 CL − 기저 CL</strong></p>
+<table><caption>가상의 세 사람을 두 번 측정한 예시</caption><thead><tr><th scope="col">ID</th><th scope="col">기저 CL</th><th scope="col">추적 CL</th><th scope="col">ΔCL</th></tr></thead>
+<tbody><tr><th scope="row">A</th><td>10</td><td>25</td><td>+15</td></tr><tr><th scope="row">B</th><td>25</td><td>25</td><td>0</td></tr><tr><th scope="row">C</th><td>20</td><td>17</td><td>-3</td></tr></tbody></table>
+<p>A와 B의 추적값은 모두 25입니다. A는 10에서 25로 15만큼 증가했고 B는 변화가 없습니다. C의 음수는 두 번째 측정값이 더 낮았다는 뜻입니다. 이 차이만으로 질병의 호전 여부를 판단할 수는 없습니다.</p>
+<details><summary>생각해 보기 · 측정값이 6개라면 분석 대상도 6명일까요?</summary><p>참여자는 3명입니다. 한 사람의 두 측정값으로 변화량 하나를 계산하므로, 이번 예측 분석에서는 한 행이 한 사람을 나타냅니다. 학습용과 평가용 자료를 나눌 때도 같은 사람의 기록은 함께 배정합니다.</p></details>
+</section>
+<section id="practice"><h2>R로 직접 확인하기</h2>
+<p>아래 코드를 R 콘솔에 붙여 넣어 실행해 보세요. 별도의 파일이나 패키지 없이 위 표를 만들 수 있습니다.</p>
+<pre><code>demo &lt;- data.frame(
+  id = c("A", "B", "C"),
+  baseline = c(10, 25, 20),
+  followup = c(25, 25, 17)
+)
+
+stopifnot(!anyDuplicated(demo$id))
+demo$delta &lt;- demo$followup - demo$baseline
+print(demo)</code></pre>
+<p><strong>연습 문제</strong> &nbsp; A의 기저값만 10에서 18로 바꾸고 코드를 다시 실행해 보세요. 어떤 열의 값이 함께 달라지나요?</p>
+<details><summary>정답 확인</summary><p>A의 변화량이 15에서 7로 줄어듭니다. 추적값은 25로 그대로입니다. 기저값이 변화량 계산에 직접 들어가므로 기저 PET를 예측 변수로 쓰는 모형과 혈액만 쓰는 모형은 구분해서 평가해야 합니다.</p></details>
+</section>
+<section id="plan"><h2>이후 분석 순서</h2>
+<ol><li><strong>자료 준비</strong> — R 환경을 설정하고 모의 임상 자료와 유전자 발현 행렬을 만듭니다.</li>
+<li><strong>품질 관리와 방문 연결</strong> — 시료 ID와 참여자 ID를 구분하고 누락되거나 중복된 방문을 확인합니다.</li>
+<li><strong>발현 분석</strong> — 기저 발현량과 ΔCL의 연관성, 같은 사람 안에서 시간에 따른 발현 변화를 각각 살펴봅니다.</li>
+<li><strong>예측 평가</strong> — 참여자 단위로 자료를 나누고 각 학습 세트 안에서 유전자를 선정한 뒤 평가 세트에서 예측 오차를 확인합니다.</li>
+<li><strong>세포 유형별 해석</strong> — 단일세포 모의 자료로 혈액에서 관찰한 발현 신호가 어떤 세포에서 나타나는지 살펴봅니다.</li></ol>
+<p class="status">다음 장 · Chapter 01. R 분석 환경 설정 (준비 중)</p>
+<a href="../../research-code.html">← 연구 프로젝트 목록으로 돌아가기</a></section>
+</div></div></main><footer id="kang-site-footer"><div class="ks-inner"><div><strong>Kang's Bioinformatics</strong></div><div class="ks-links"><a href="../../index.html">Home</a> <a href="../../about.html">About</a> <a href="../../publications.html">Publications</a> <a href="../../research-code.html">Research &amp; Code</a> <a href="../../e-learning.html">E-learning</a> <a href="../../bioinformatics-analysis.html">Bioinformatics Analysis</a> <a href="../../contact.html">Contact</a></div></div></footer></body></html>
