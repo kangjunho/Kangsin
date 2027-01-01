@@ -1,1 +1,60 @@
-(()=>{'use strict';const $=id=>document.getElementById(id);const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n};const link=(text,url)=>{const a=el('a',text);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a};const metric=(v,t)=>{const d=el('div','','pub-metric');d.append(el('b',String(v)),el('span',t));$('pub-metrics').append(d)};const get=async path=>{const r=await fetch(path);if(!r.ok)throw Error(path);return r.json()};async function init(){const rows=await get('data/publications.json');metric(rows.filter(r=>r.type==='Article').length,'Articles');metric(rows.filter(r=>r.role==='First Author').length,'First-author papers');metric(rows.filter(r=>r.role==='Corresponding Author').length,'Corresponding-author papers');try{const m=await get('data/scholar-metrics.json');metric(m.citations,'Citations');metric(m.hIndex,'h-index');metric(m.i10Index,'i10-index');$('pub-source').append(document.createTextNode('Google Scholar snapshot · '+m.updated+' · '),link('View profile',m.profile));if(m.annual.length){const max=Math.max(...m.annual.map(x=>x.count),1);$('pub-trend').append(el('h3','Citations by year'));for(const x of m.annual){const b=el('div','','pub-bar'),i=el('i');i.style.width=(x.count/max*70)+'%';b.append(el('span',String(x.year)),i,el('span',String(x.count)));$('pub-trend').append(b)}}}catch(e){$('pub-source').textContent='Citation metrics unavailable.'}const years=[...new Set(rows.map(r=>r.date.slice(0,4)))].sort().reverse();for(const y of years)$('pub-year').append(new Option(y,y));function render(){const q=$('pub-search').value.toLowerCase().trim(),y=$('pub-year').value,role=$('pub-role').value;const list=rows.filter(r=>(!y||r.date.startsWith(y))&&(!role||r.role===role)&&[r.title,r.authors,r.journal].join(' ').toLowerCase().includes(q)).sort((a,b)=>b.date.localeCompare(a.date)||a.title.localeCompare(b.title));$('pub-count').textContent=list.length+' records · Online publication month (YYYY-MM); unverified months follow within each year.';$('pub-list').replaceChildren();let last='';for(const r of list){const year=r.date.slice(0,4);if(year!==last){$('pub-list').append(el('h2',year,'pub-year'));last=year}const d=el('article','','pub-entry'),body=el('div');d.append(el('div',r.date.slice(0,7),'pub-date'),body);body.append(el('h3',r.title));const authors=el('p');for(const part of r.authors.split(/(Junho Kang|Kang J\b|Kang, Junho)/gi)){authors.append(/^(Junho Kang|Kang J|Kang, Junho)$/i.test(part)?el('strong',part):document.createTextNode(part))}body.append(authors,el('p',r.journal,'pub-journal'));if(r.role!=='Co-author')body.append(el('p',r.role,'pub-role '+(r.role==='Corresponding Author'?'corresponding':'')));if(r.type==='Correction')body.append(el('p','Correction record','pub-muted'));const links=el('div','','pub-links');if(r.doi)links.append(link('DOI','https://doi.org/'+r.doi));if(r.pmid)links.append(link('PubMed','https://pubmed.ncbi.nlm.nih.gov/'+r.pmid+'/'));else links.append(link('Find article','https://pubmed.ncbi.nlm.nih.gov/?term='+encodeURIComponent(r.title)));body.append(links);$('pub-list').append(d)}}for(const id of ['pub-search','pub-year','pub-role'])$(id).addEventListener(id==='pub-search'?'input':'change',render);render()}init().catch(e=>{$('pub-count').textContent='Unable to load publications. Please reload the page.';console.error(e)})})();
+(()=>{
+'use strict';
+function paper(r){
+  const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+  const lessons={variant:['theory/genomics/03_variant_analysis.html','유전체 변이 분석 이론'],single:['transcriptomics/scrna/','단일세포 분석 실습'],bulk:['theory/transcriptomics/02_bulk_transcriptomics.html','전사체 분석 이론']};
+  const lesson=lessons[r.lesson];
+  const url=/^10\.\d+\//.test(r.doi)?'https://doi.org/'+esc(r.doi):'';
+  const pm=/^\d+$/.test(r.pmid)?'https://pubmed.ncbi.nlm.nih.gov/'+r.pmid+'/':'';
+  const link=(u,t)=>'<a target="_blank" rel="noopener noreferrer" href="'+u+'">'+t+'</a>';
+  const authors=esc(r.authors).replace(/\s+,/g,',').replace(/(Junho Kang|Kang J\b|Kang, Junho)/gi,'<strong>$1</strong>');
+  return `<article class="pub-entry" itemscope itemtype="https://schema.org/ScholarlyArticle">
+  <div class="pub-date"><time itemprop="datePublished" datetime="${esc(r.date)}">${esc(r.date.slice(0,7))}</time></div>
+  <div><div class="tags"><span class="role ${r.role==="Corresponding Author"?"corresp":"r"+esc(r.role[0])}">${esc(r.role)}</span>${r.type==='Correction'?'<span>정정 기록</span>':''}${(r.topics||[]).map(t=>'<span>'+esc(t)+'</span>').join('')}</div>
+  <h3 itemprop="headline">${esc(r.title)}</h3>
+  <p class="pub-journal" itemprop="isPartOf">${esc(r.journal)}</p><p>${authors}</p>
+  <div class="pub-links">${url?link(url,'DOI ↗'):''}${pm?link(pm,'PubMed ↗'):link('https://pubmed.ncbi.nlm.nih.gov/?term='+encodeURIComponent(r.title),'PubMed 검색 ↗')}${lesson?link(lesson[0],'관련 학습 · '+lesson[1]):''}</div></div></article>`;
+}
+const $=id=>document.getElementById('pub-'+id);
+const roles=['First Author','Corresponding Author','Co-author'];
+const norm=s=>s.toLowerCase().normalize('NFKC').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+async function fetchData(path){const res=await fetch('data/'+path+'.json');if(!res.ok)throw Error();return res.json()}
+function init(rows){
+ if(!Array.isArray(rows)||!rows.length)throw Error();
+ const articles=rows.filter(r=>r.type==='Article');
+ const years=[...new Set(rows.map(r=>r.date.slice(0,4)))].sort();
+ const counts=arr=>roles.map(role=>arr.filter(x=>x.role===role).length);
+ const totals=counts(articles);
+ const annual=years.map(y=>articles.filter(x=>x.date.startsWith(y)));
+ const max=Math.max(1,...annual.map(a=>a.length));
+ const controls=['year','role','topic','type'];
+ const add=(id,values)=>values.forEach(v=>$(id).add(new Option(v,v)));
+ add('year',years.slice().reverse());add('topic',[...new Set(rows.flatMap(x=>x.topics||[]))].sort((a,b)=>a.localeCompare(b,'ko')));
+ const metric=(n,label)=>{const m=document.createElement('div');m.className='pub-metric';const b=document.createElement('b');b.textContent=n;m.append(b,label);$('metrics').append(m)};
+ metric(articles.length,'Articles');metric(totals[0],'First-author papers');metric(totals[1],'Corresponding-author papers');
+ fetchData('scholar-metrics').then(m=>{
+ metric(m.citations,'Citations');metric(m.hIndex,'h-index');metric(m.i10Index,'i10-index');$('snapshot').textContent='Google Scholar · '+m.updated+' 기준';
+ }).catch(()=>{$('snapshot').textContent='인용 지표를 불러오지 못했습니다.'});
+ const stacks=nums=>nums.map((n,i)=>'<i class="c'+i+'" style="flex:'+n+'"></i>').join('');
+ const summary=nums=>roles.map((r,i)=>r+' '+nums[i]).join(', ');
+ const button=(id,value,html,label)=>{const b=document.createElement('button');b.type='button';b.innerHTML=html;b.title=label;b.setAttribute('aria-label',label);b.dataset.key=id;b.dataset.val=value;b.onclick=()=>{$(id).value=$(id).value===value?'':value;render()};return b};
+ years.forEach((y,i)=>{const n=annual[i].length,nums=counts(annual[i]);$('bars').append(button('year',y,'<b>'+n+'</b><span style="height:'+100*n/max+'px">'+stacks(nums)+'</span>'+y,y+'년 '+n+'편 · '+summary(nums)))});
+ $('split').innerHTML=stacks(totals);
+ roles.forEach((r,i)=>$('legend').append(button('role',r,'<i class="c'+i+'"></i>'+r+'<b>'+totals[i]+'편 · '+Math.round(100*totals[i]/articles.length)+'%</b>',r+' '+totals[i]+'편')));
+ const records=rows.map(r=>({r,html:paper(r),terms:norm([r.title,r.journal,r.authors,r.doi,r.pmid,...(r.topics||[])].join(' '))}));
+ function render(){
+ const q=norm($('search').value.replace(/https?:\/\/(dx\.)?doi.org\//i,'')).split(' ');
+ const [year,role,topic,type]=controls.map(id=>$(id).value);
+ const list=records.filter(({r,terms})=>(!year||r.date.startsWith(year))&&(!role||r.role===role)&&(!topic||r.topics?.includes(topic))&&(!type||type===r.type)&&q.every(t=>terms.includes(t)));
+ const n=list.filter(x=>x.r.type==='Article').length;
+ $('count').textContent='논문 '+n+'편 · 정정 기록 '+(list.length-n)+'건';
+ $('trend').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String($(b.dataset.key).value===b.dataset.val)));
+ let last='';
+ $('list').innerHTML=list.map(({r,html})=>{const y=r.date.slice(0,4);let header=last===y?'':'<h2 class="pub-year">'+Number(y)+'</h2>';last=y;return header+html}).join('')||'<p class="empty">조건에 맞는 논문이 없습니다. 검색어나 필터를 변경해 보세요.</p>';
+ }
+ $('search').oninput=render;controls.forEach(id=>$(id).onchange=render);
+ $('reset').onclick=()=>{[...controls,'search'].forEach(id=>$(id).value='');render();$('search').focus()};
+ render();$('controls').hidden=false;$('impact').hidden=false;
+}
+fetchData('publications').then(init).catch(()=>{$('count').textContent='저장된 논문 목록을 표시합니다. 최신 목록은 새로고침해 주세요.'});
+})();

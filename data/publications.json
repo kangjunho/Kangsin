@@ -7,7 +7,11 @@
     "date": "2026-11-18",
     "doi": "10.3389/fonc.2026.1958032",
     "pmid": "43128705",
-    "type": "Article"
+    "type": "Article",
+    "topics": [
+      "암 연구"
+    ],
+    "lesson": "variant"
   },
   {
     "title": "Identification of Predictive Biomarkers for Chemoradiotherapy Response in Rectal Cancer",
@@ -17,7 +21,11 @@
     "date": "2026-08-07",
     "doi": "10.1200/PO-26-00262",
     "pmid": "42566730",
-    "type": "Article"
+    "type": "Article",
+    "topics": [
+      "암 연구"
+    ],
+    "lesson": "bulk"
   },
   {
     "title": "Genomic insights into somatic mutations from occupational exposure to low-dose ionizing radiation",
@@ -27,7 +35,11 @@
     "date": "2026-07-02",
     "doi": "10.5271/sjweh.4317",
     "pmid": "42390370",
-    "type": "Article"
+    "type": "Article",
+    "topics": [
+      "기타 질환·노출"
+    ],
+    "lesson": "variant"
   },
   {
     "title": "Peripheral blood transcriptomic biomarkers for predicting antidepressant response in major depressive disorder",
@@ -37,7 +49,11 @@
     "date": "2026-02-17",
     "doi": "10.1186/s12888-026-07893-6",
     "pmid": "41703495",
-    "type": "Article"
+    "type": "Article",
+    "topics": [
+      "신경·정신건강"
+    ],
+    "lesson": "bulk"
   },
   {
     "title": "APOC3 Promotes DGAT2-Dependent Triglyceride Accumulation in Hepatocytes During Early Metabolic Dysfunction",
@@ -47,7 +63,10 @@
     "date": "2026",
     "doi": "",
     "pmid": "",
-    "type": "Article"
+    "type": "Article",
+    "topics": [
+      "대사·내분비"
+    ]
   },
   {
     "title": "Characterization of Korean Colorectal Cancer Reveals Novel Driver Gene and Clinically Relevant Mutations",
@@ -55,9 +74,13 @@
     "authors": "Junho Kang , Dong Min Lim, Young‐Joon Kim, Hyeran Shim, Tae‐You Kim, Kyu Joo Park, Sung‐Bum Kang, Chang Sik Yu, Jong Lyul Lee, Yeuni Yu",
     "role": "First Author",
     "date": "2026",
-    "doi": "",
-    "pmid": "",
-    "type": "Article"
+    "doi": "10.1002/mco2.70584",
+    "pmid": "41522471",
+    "type": "Article",
+    "topics": [
+      "암 연구"
+    ],
+    "lesson": "variant"
   },
   {
     "title": "Plasma EV miR-186-5p as an Early Biomarker and Regulator of IFN-α-Mediated Oxidative and β-Cell Dysfunction in Prediabetes",
@@ -67,7 +90,10 @@
     "date": "2026",
     "doi": "",
     "pmid": "",
-    "type": "Article"
+    "type": "Article",
+    "topics": [
+      "대사·내분비"
+    ]
   },
   {
     "title": "Plasma Mucin-1 as a Potential Biomarker for Diabetic Peripheral Neuropathy in Type 2 Diabetes",
@@ -77,7 +103,10 @@
     "date": "2026",
     "doi": "",
     "pmid": "",
-    "type": "Article"
+    "type": "Article",
+    "topics": [
+      "대사·내분비"
+    ]
   },
   {
     "title": "Sphingolipid metabolism-related genes B4GALNT1 and CERS4 as prognostic biomarkers in lung adenocarcinoma",
@@ -87,7 +116,11 @@
     "date": "2026",
     "doi": "",
     "pmid": "",
-    "type": "Article"
+    "type": "Article",
+    "topics": [
+      "암 연구",
+      "폐·이식"
+    ]
   },
   {
     "title": "Association of Fc gamma-binding protein rs1464897604 polymorphism with bronchiolitis obliterans syndrome in lung transplant recipients",
@@ -97,7 +130,10 @@
     "date": "2025",
     "doi": "",
     "pmid": "",
-    "type": "Article"
+    "type": "Article",
+    "topics": [
+      "폐·이식"
+    ]
   },
   {
     "title": "Cytokine-Related Genes and Inflammatory Profiles as Potential Biomarkers in Major Depressive Disorder",
@@ -107,7 +143,11 @@
     "date": "2025",
     "doi": "",
     "pmid": "",
-    "type": "Article"
+    "type": "Article",
+    "topics": [
+      "신경·정신건강",
+      "면역·염증"
+    ]
   },
   {
     "title": "Extracellular vesicle miR-425-5p promotes visceral fat reduction via DACT1 suppression in SGLT2i-treated diabetes",
@@ -117,7 +157,10 @@
     "date": "2025",
     "doi": "",
     "pmid": "",
-    "type": "Article"
+    "type": "Article",
+    "topics": [
+      "대사·내분비"
+    ]
   },
   {
     "title": "Identification of Poor Prognostic Markers in Triple-Negative Breast Cancer Using Whole Exome Sequencing",
@@ -127,7 +170,11 @@
     "date": "2025",
     "doi": "",
     "pmid": "",
-    "type": "Article"
+    "type": "Article",
+    "topics": [
+      "암 연구"
+    ],
+    "lesson": "variant"
   },
   {
     "title": "Placental Transcriptomic Analysis in Retinopathy of Prematurity Reactivation After Anti-VEGF Treatment",
@@ -137,7 +184,11 @@
     "date": "2025",
     "doi": "",
     "pmid": "",
-    "type": "Article"
+    "type": "Article",
+    "topics": [
+      "기타 질환·노출"
+    ],
+    "lesson": "bulk"
   },
   {
     "title": "Profiling Cytokines According to the Presence or Absence of Small-for-Gestational Age Using Amniotic Fluid Retrieved During Cesarean Section From Pregnant Women With Early-Onset Preeclampsia",
@@ -147,7 +198,11 @@
     "date": "2025",
     "doi": "",
     "pmid": "",
-    "type": "Article"
+    "type": "Article",
+    "topics": [
+      "면역·염증",
+      "기타 질환·노출"
+    ]
   },
   {
     "title": "Time-dependent reduction of somatic variants in lichen striatus as evidence for the clearance of mutated skin cells",
@@ -157,7 +212,11 @@
     "date": "2025",
     "doi": "",
     "pmid": "",
-    "type": "Article"
+    "type": "Article",
+    "topics": [
+      "기타 질환·노출"
+    ],
+    "lesson": "variant"
   },
   {
     "title": "Uncovering NK cell sabotage in gut diseases via single cell transcriptomics",
@@ -167,7 +226,12 @@
     "date": "2025",
     "doi": "",
     "pmid": "",
-    "type": "Article"
+    "type": "Article",
+    "topics": [
+      "면역·염증",
+      "기타 질환·노출"
+    ],
+    "lesson": "single"
   },
   {
     "title": "Western diet-induced visceral adipose tissue inflammation promotes Alzheimer’s disease pathology via microglial activation in a mouse model",
@@ -177,7 +241,12 @@
     "date": "2025",
     "doi": "",
     "pmid": "",
-    "type": "Article"
+    "type": "Article",
+    "topics": [
+      "대사·내분비",
+      "신경·정신건강",
+      "면역·염증"
+    ]
   },
   {
     "title": "Comparison of genetic and epigenetic profiles of periodontitis according to the presence of type 2 diabetes",
@@ -187,7 +256,11 @@
     "date": "2024",
     "doi": "",
     "pmid": "",
-    "type": "Article"
+    "type": "Article",
+    "topics": [
+      "대사·내분비",
+      "치주·구강"
+    ]
   },
   {
     "title": "Integrative Genomic and Transcriptomic Analysis in Acute Interstitial Pneumonia",
@@ -197,7 +270,11 @@
     "date": "2024",
     "doi": "",
     "pmid": "",
-    "type": "Article"
+    "type": "Article",
+    "topics": [
+      "폐·이식"
+    ],
+    "lesson": "bulk"
   },
   {
     "title": "Periostin in bronchiolitis Obliterans syndrome after lung transplant",
@@ -207,7 +284,10 @@
     "date": "2024",
     "doi": "",
     "pmid": "",
-    "type": "Article"
+    "type": "Article",
+    "topics": [
+      "폐·이식"
+    ]
   },
   {
     "title": "Predicting prognosis through the discovery of specific biomarkers according to colorectal cancer lymph node metastasis",
@@ -217,7 +297,10 @@
     "date": "2023",
     "doi": "",
     "pmid": "",
-    "type": "Article"
+    "type": "Article",
+    "topics": [
+      "암 연구"
+    ]
   },
   {
     "title": "Single-cell analysis of platelets from patients with periodontitis and diabetes",
@@ -227,7 +310,12 @@
     "date": "2023",
     "doi": "",
     "pmid": "",
-    "type": "Article"
+    "type": "Article",
+    "topics": [
+      "대사·내분비",
+      "치주·구강"
+    ],
+    "lesson": "single"
   },
   {
     "title": "Author Correction: Genetic factors affecting dopaminergic deterioration during the premotor stage of Parkinson disease",
@@ -237,7 +325,10 @@
     "date": "2022",
     "doi": "",
     "pmid": "",
-    "type": "Correction"
+    "type": "Correction",
+    "topics": [
+      "신경·정신건강"
+    ]
   },
   {
     "title": "DeepCIA: a novel deep-learning model for cancer type identification using class activation map via transcription factor expression",
@@ -247,7 +338,12 @@
     "date": "2022",
     "doi": "",
     "pmid": "",
-    "type": "Article"
+    "type": "Article",
+    "topics": [
+      "암 연구",
+      "분석 방법"
+    ],
+    "lesson": "bulk"
   },
   {
     "title": "Differential microbiota network in gingival tissues between periodontitis and periodontitis with diabetes",
@@ -257,7 +353,11 @@
     "date": "2022",
     "doi": "",
     "pmid": "",
-    "type": "Article"
+    "type": "Article",
+    "topics": [
+      "대사·내분비",
+      "치주·구강"
+    ]
   },
   {
     "title": "Genetic factors affecting dopaminergic deterioration during the premotor stage of Parkinson disease (vol 7, 104, 2021)",
@@ -267,7 +367,10 @@
     "date": "2022",
     "doi": "",
     "pmid": "",
-    "type": "Correction"
+    "type": "Correction",
+    "topics": [
+      "신경·정신건강"
+    ]
   },
   {
     "title": "Identification of shared genes and pathways in periodontitis and type 2 diabetes by bioinformatics analysis",
@@ -277,7 +380,11 @@
     "date": "2022",
     "doi": "",
     "pmid": "",
-    "type": "Article"
+    "type": "Article",
+    "topics": [
+      "대사·내분비",
+      "치주·구강"
+    ]
   },
   {
     "title": "Risk stratification of patients with right-sided colorectal cancer based on the tumor-infiltrating M1 macrophage",
@@ -287,7 +394,11 @@
     "date": "2022",
     "doi": "",
     "pmid": "",
-    "type": "Article"
+    "type": "Article",
+    "topics": [
+      "암 연구",
+      "면역·염증"
+    ]
   },
   {
     "title": "Role of PCK2 in the proliferation of vascular smooth muscle cells in neointimal hyperplasia",
@@ -297,7 +408,10 @@
     "date": "2022",
     "doi": "",
     "pmid": "",
-    "type": "Article"
+    "type": "Article",
+    "topics": [
+      "심혈관"
+    ]
   },
   {
     "title": "Single-cell RNA sequencing reveals rebalancing of immunological response in patients with periodontitis after non-surgical periodontal therapy",
@@ -307,7 +421,12 @@
     "date": "2022",
     "doi": "",
     "pmid": "",
-    "type": "Article"
+    "type": "Article",
+    "topics": [
+      "치주·구강",
+      "면역·염증"
+    ],
+    "lesson": "single"
   },
   {
     "title": "FRZB as a key molecule in abdominal aortic aneurysm progression affecting vascular integrity",
@@ -317,7 +436,10 @@
     "date": "2021",
     "doi": "",
     "pmid": "",
-    "type": "Article"
+    "type": "Article",
+    "topics": [
+      "심혈관"
+    ]
   },
   {
     "title": "Genetic factors affecting dopaminergic deterioration during the premotor stage of Parkinson disease",
@@ -327,7 +449,10 @@
     "date": "2021",
     "doi": "",
     "pmid": "",
-    "type": "Article"
+    "type": "Article",
+    "topics": [
+      "신경·정신건강"
+    ]
   },
   {
     "title": "Molecular differences between stable idiopathic pulmonary fibrosis and its acute exacerbation",
@@ -337,7 +462,10 @@
     "date": "2021",
     "doi": "",
     "pmid": "",
-    "type": "Article"
+    "type": "Article",
+    "topics": [
+      "폐·이식"
+    ]
   },
   {
     "title": "Novel deep learning-based survival prediction for oral cancer by analyzing tumor-infiltrating lymphocyte profiles through CIBERSORT",
@@ -347,7 +475,12 @@
     "date": "2021",
     "doi": "",
     "pmid": "",
-    "type": "Article"
+    "type": "Article",
+    "topics": [
+      "암 연구",
+      "치주·구강",
+      "분석 방법"
+    ]
   },
   {
     "title": "SOCS3 is related to cell proliferation in neuronal tissue: an integrated analysis of bioinformatics and experiments",
@@ -357,7 +490,10 @@
     "date": "2021",
     "doi": "",
     "pmid": "",
-    "type": "Article"
+    "type": "Article",
+    "topics": [
+      "신경·정신건강"
+    ]
   },
   {
     "title": "A user-friendly, web-based integrative tool (ESurv) for survival analysis: development and validation study",
@@ -367,7 +503,10 @@
     "date": "2020",
     "doi": "",
     "pmid": "",
-    "type": "Article"
+    "type": "Article",
+    "topics": [
+      "분석 방법"
+    ]
   },
   {
     "title": "Association between immunotherapy biomarkers and glucose metabolism from F-18 FDG PET.",
@@ -377,7 +516,11 @@
     "date": "2020",
     "doi": "",
     "pmid": "",
-    "type": "Article"
+    "type": "Article",
+    "topics": [
+      "암 연구",
+      "대사·내분비"
+    ]
   },
   {
     "title": "Identification of prognostic mRNAs in metastatic cutaneous melanoma",
@@ -387,7 +530,10 @@
     "date": "2020",
     "doi": "",
     "pmid": "",
-    "type": "Article"
+    "type": "Article",
+    "topics": [
+      "암 연구"
+    ]
   },
   {
     "title": "Lrrc17 is linked to prognosis of ovarian cancer through a p53-dependent anti-apoptotic function",
@@ -397,7 +543,10 @@
     "date": "2020",
     "doi": "",
     "pmid": "",
-    "type": "Article"
+    "type": "Article",
+    "topics": [
+      "암 연구"
+    ]
   },
   {
     "title": "MicroRNA-98 is a prognostic factor for asbestos-induced mesothelioma",
@@ -407,7 +556,10 @@
     "date": "2020",
     "doi": "",
     "pmid": "",
-    "type": "Article"
+    "type": "Article",
+    "topics": [
+      "암 연구"
+    ]
   },
   {
     "title": "Prognostic role of high cathepsin D expression in breast cancer: a systematic review and meta-analysis",
@@ -417,7 +569,11 @@
     "date": "2020",
     "doi": "",
     "pmid": "",
-    "type": "Article"
+    "type": "Article",
+    "topics": [
+      "암 연구",
+      "분석 방법"
+    ]
   },
   {
     "title": "Risk of metastatic pheochromocytoma and paraganglioma in SDHx mutation carriers: a systematic review and updated meta-analysis",
@@ -427,7 +583,11 @@
     "date": "2020",
     "doi": "",
     "pmid": "",
-    "type": "Article"
+    "type": "Article",
+    "topics": [
+      "암 연구",
+      "분석 방법"
+    ]
   },
   {
     "title": "Role of kif2c, a gene related to ALL relapse, in embryonic hematopoiesis in zebrafish",
@@ -437,6 +597,9 @@
     "date": "2020",
     "doi": "",
     "pmid": "",
-    "type": "Article"
+    "type": "Article",
+    "topics": [
+      "암 연구"
+    ]
   }
 ]

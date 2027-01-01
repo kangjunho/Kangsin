@@ -1,1 +1,38 @@
  .pub-wrap{max-width:1100px;margin:0 auto;padding:42px 20px;color:#18334e}.pub-wrap h1{font-size:2.3rem;font-weight:700}.pub-wrap h2{font-size:1.35rem}.pub-muted{color:#64748b;font-size:.9rem}.pub-impact{border:1px solid #dce5ef;border-radius:12px;padding:24px;margin:24px 0;background:#f7faff}.pub-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:18px 0}.pub-metric{background:white;border:1px solid #e0e8f0;border-radius:8px;padding:15px;text-align:center}.pub-metric b{display:block;font-size:1.8rem;color:#245b91}.pub-controls{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 12px}.pub-controls input,.pub-controls select{padding:10px;border:1px solid #cbd5e1;border-radius:7px;background:white;color:#18334e}.pub-controls input{flex:1;min-width:220px}.pub-year{margin-top:28px;border-bottom:2px solid #dce5ef;padding-bottom:8px}.pub-entry{display:grid;grid-template-columns:100px 1fr;gap:18px;padding:20px 0;border-bottom:1px solid #e2e8f0}.pub-date{font-weight:600;color:#64748b;font-size:.9rem}.pub-entry h3{font-size:1.05rem;line-height:1.5;margin:0 0 8px}.pub-entry p{margin:5px 0;font-size:.9rem}.pub-journal{color:#245b91}.pub-role{font-weight:600;color:#245b91}.pub-role.corresponding{color:#087f78}.pub-links a{margin-right:16px;font-size:.85rem}.pub-bar{display:flex;align-items:center;gap:10px;margin:5px 0}.pub-bar i{display:block;background:#376b9d;height:12px}@media(max-width:600px){.pub-entry{grid-template-columns:1fr;gap:4px}.pub-wrap{padding:25px 15px}}
+.pub-wrap{max-width:1210px;overflow-wrap:anywhere}
+.pub-wrap [hidden]{display:none!important}
+.pub-impact{background:#f5f9fc}
+.pub-metrics{grid-template-columns:repeat(6,minmax(0,1fr))}
+.pub-metric{font-size:.86rem;padding:12px 5px}
+.pub-metric b{font-variant-numeric:tabular-nums}
+#pub-trend{display:grid;grid-template-columns:1.45fr 1fr;gap:5%;border-top:1px solid #d3e1ee;padding-top:20px}
+#pub-trend h3{font-size:1rem;margin:0 0 12px;color:#193f64;font-weight:700}
+.pub-wrap button{font:inherit;background:transparent;border:1px solid transparent;border-radius:7px;color:#204568}
+.pub-wrap button:hover,.pub-wrap button[aria-pressed=true]{background:#e2effc;border-color:#79a3c8}
+.pub-wrap :focus-visible{outline:3px solid #16659e;outline-offset:2px}
+#pub-bars{display:flex;align-items:stretch;min-height:157px}
+#pub-bars button{flex:1;display:flex;min-width:0;flex-direction:column;align-items:center;justify-content:flex-end;padding:4px 0;font-size:.84rem}
+#pub-bars span{display:flex;flex-direction:column-reverse;width:54%;max-width:43px;border-radius:4px 4px 0 0;overflow:hidden;margin:4px auto}
+#pub-trend .c0{background:#235b97}#pub-trend .c1{background:#0b877b}#pub-trend .c2{background:#a8bfd7}
+#pub-split{display:flex;height:14px;overflow:hidden;border-radius:6px;margin:21px 0 12px}
+#pub-legend button{width:100%;display:flex;align-items:center;gap:8px;font-size:.88rem;padding:7px 3px;text-align:left}
+#pub-legend i{width:11px;height:11px;border-radius:3px;flex-shrink:0}
+#pub-legend b{margin-left:auto;white-space:nowrap}
+.guide{margin:16px 0 0;font-size:.82rem}
+#pub-reset{border-color:#c7d9eb;padding:8px 14px}
+.pub-controls{gap:8px;font-size:.9rem}
+.pub-controls select{max-width:100%}
+#pub-count{font-weight:600;color:#235b97}
+.tags,.pub-links{display:flex;flex-wrap:wrap;gap:6px}
+.tags{margin-bottom:9px}
+.tags span{color:#466178;background:#eef3f8;font-size:.78rem;border-radius:5px;padding:3px 8px}
+.tags .rF{background:#e1eeff;color:#174d8b;font-weight:700}
+.tags .role.rC{color:#36506a}
+.tags span.corresp{background:#d7f3eb;color:#006359;font-weight:700}
+.pub-entry h3{font-size:1.1rem;font-weight:650;color:#173753}
+.pub-entry p{color:#506078}.pub-entry .pub-journal{color:#195984;font-weight:600}
+.pub-entry strong{color:#122e54}
+.pub-links{margin-top:10px}.pub-links a{margin:0 12px 0 0;text-underline-offset:3px}
+.pub-year{font-weight:bold;color:#1b5486}
+@media(max-width:950px){.pub-metrics{grid-template-columns:repeat(3,1fr)}.pub-controls input{flex-basis:100%}.pub-controls select{flex:1}}
+@media(max-width:740px){#pub-trend{grid-template-columns:1fr;gap:24px}.pub-impact{padding:14px}.pub-controls select{width:45%;flex:1 1 45%;min-width:0}.pub-metrics{gap:6px}.pub-metric{font-size:.76rem}.pub-metric b{font-size:1.4rem}#pub-bars button{font-size:.72rem}#pub-reset{width:100%}#pub-legend button{font-size:.8rem}}
