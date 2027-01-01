@@ -36,3 +36,11 @@
 .pub-year{font-weight:bold;color:#1b5486}
 @media(max-width:950px){.pub-metrics{grid-template-columns:repeat(3,1fr)}.pub-controls input{flex-basis:100%}.pub-controls select{flex:1}}
 @media(max-width:740px){#pub-trend{grid-template-columns:1fr;gap:24px}.pub-impact{padding:14px}.pub-controls select{width:45%;flex:1 1 45%;min-width:0}.pub-metrics{gap:6px}.pub-metric{font-size:.76rem}.pub-metric b{font-size:1.4rem}#pub-bars button{font-size:.72rem}#pub-reset{width:100%}#pub-legend button{font-size:.8rem}}
+
+.pub-date time,.pub-date small{display:block;white-space:nowrap}
+.pub-note{margin:18px 0;color:#38546b;font-size:.92rem;line-height:1.7}
+.pub-note summary{font-weight:600;cursor:pointer}.pub-note p{margin:.7em 0}
+.pub-entry .credit{font-weight:600;color:#08675e}
+.pub-links{align-items:baseline;overflow-wrap:anywhere}
+.pub-entry{scroll-margin-top:100px}
+@media(max-width:600px){.pub-date{display:flex;align-items:center;gap:6px}}
