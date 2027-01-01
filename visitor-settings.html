@@ -1,0 +1,20 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>방문 집계 설정 | Kang's Bioinformatics</title>
+<style>body{margin:10vh auto;padding:20px;max-width:600px;font:17px/1.7 system-ui;color:#152e51;word-break:keep-all}button,a{font:inherit;color:#07549c}button{border:1px solid #abc;border-radius:9px;padding:10px 15px;background:white;cursor:pointer;margin:4px 4px 4px 0}#off{background:#104e85;color:white}#state{padding:1em;background:#eff6ff;border-radius:10px;font-weight:bold}</style>
+<main><a href="./">← Kang's Bioinformatics</a><h1>방문 집계 설정</h1>
+<p>홈페이지를 관리하거나 수업 자료를 점검할 때 이 브라우저의 방문을 Google Analytics 집계에서 제외할 수 있습니다.</p>
+<p id="state" role="status"></p>
+<button id="off">내 방문 제외하기</button><button id="on">제외 해제</button>
+<p>이 설정은 현재 브라우저 프로필에만 저장됩니다. 다른 기기와 브라우저에서는 각각 설정하세요. 사이트 데이터를 삭제하면 초기화됩니다. 이미 열어 둔 페이지는 새로고침하세요.</p>
+<p>이 설정 페이지에서는 방문을 기록하지 않습니다.</p></main>
+<script>
+const state=document.getElementById('state');
+function update(mode){
+  try{
+    if(mode==='off')localStorage.setItem('kangsin.exclude','1');
+    if(mode==='on'){localStorage.removeItem('kangsin.exclude');sessionStorage.removeItem('kangsin.preview')}
+    state.textContent=localStorage.getItem('kangsin.exclude')==='1'?'현재 이 브라우저의 방문은 집계에서 제외됩니다.':sessionStorage.getItem('kangsin.preview')==='1'?'이 탭은 검수 모드입니다.':'이 브라우저의 방문 제외 설정이 꺼져 있습니다.';
+  }catch(e){state.textContent='저장소에 접근할 수 없어 설정을 확인할 수 없습니다.'}
+}
+for(const id of ['off','on'])document.getElementById(id).onclick=()=>update(id);
+update();
+</script></html>
