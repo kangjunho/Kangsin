@@ -44,3 +44,5 @@
 .pub-links{align-items:baseline;overflow-wrap:anywhere}
 .pub-entry{scroll-margin-top:100px}
 @media(max-width:600px){.pub-date{display:flex;align-items:center;gap:6px}}
+
+.pub-indicators{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:.55rem 0}.pub-indicators a{background:#edf5fc;color:#125582;border-radius:6px;font-size:.84rem;font-weight:650;padding:.3rem .6rem;text-decoration:none}.pub-indicators a:hover{text-decoration:underline}.pub-indicators small{color:#52647a;font-size:.72rem;overflow-wrap:anywhere}

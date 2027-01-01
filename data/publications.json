@@ -15,7 +15,16 @@
     "issue": "2026",
     "pmcid": "PMC13823667",
     "dateKind": "article",
-    "sharedFirstWith": "Seungju Lee"
+    "sharedFirstWith": "Seungju Lee",
+    "metrics": {
+      "ifUrl": "https://wos-journal.info/journalid/9292",
+      "jif": 3.4,
+      "qUrl": "https://www.peeref.com/en/journals/10373/frontiers-in-oncology",
+      "cats": [
+        "ONCOLOGY Q2"
+      ],
+      "q": "Q2"
+    }
   },
   {
     "title": "Identification of Predictive Biomarkers for Chemoradiotherapy Response in Rectal Cancer",
@@ -33,7 +42,16 @@
     "issue": "2026-08",
     "pmcid": "",
     "dateKind": "article",
-    "sharedFirstWith": "Mee-Na Park"
+    "sharedFirstWith": "Mee-Na Park",
+    "metrics": {
+      "ifUrl": "https://wos-journal.info/journalid/11470",
+      "jif": 4.7,
+      "qUrl": "https://www.peeref.com/journals/11141/jco-precision-oncology",
+      "cats": [
+        "ONCOLOGY Q2"
+      ],
+      "q": "Q2"
+    }
   },
   {
     "title": "Genomic insights into somatic mutations from occupational exposure to low-dose ionizing radiation",
@@ -45,13 +63,22 @@
     "pmid": "42390370",
     "type": "Article",
     "topics": [
-      "기타 질환·노출"
+      "직업환경의학"
     ],
     "lesson": "variant",
     "issue": "2026-11-01",
     "pmcid": "PMC13732785",
     "dateKind": "article",
-    "sharedFirstWith": "Kihun Kim, Dong Min Lim"
+    "sharedFirstWith": "Kihun Kim, Dong Min Lim",
+    "metrics": {
+      "ifUrl": "https://wos-journal.info/journalid/11456",
+      "jif": 4,
+      "qUrl": "https://www.peeref.com/journals/7387/scandinavian-journal-of-work-environment-health",
+      "cats": [
+        "PUBLIC, ENVIRONMENTAL & OCCUPATIONAL HEALTH Q1"
+      ],
+      "q": "Q1"
+    }
   },
   {
     "title": "APOC3 Promotes DGAT2-Dependent Triglyceride Accumulation in Hepatocytes During Early Metabolic Dysfunction",
@@ -67,7 +94,16 @@
     ],
     "issue": "2026-04-20",
     "pmcid": "PMC13113833",
-    "dateKind": "article"
+    "dateKind": "article",
+    "metrics": {
+      "ifUrl": "https://wos-journal.info/journalid/7112",
+      "jif": 5.6,
+      "qUrl": "https://www.peeref.com/journals/10620/biomolecules",
+      "cats": [
+        "BIOCHEMISTRY & MOLECULAR BIOLOGY Q1"
+      ],
+      "q": "Q1"
+    }
   },
   {
     "title": "Peripheral blood transcriptomic biomarkers for predicting antidepressant response in major depressive disorder",
@@ -85,7 +121,16 @@
     "issue": "2026-02-17",
     "pmcid": "PMC13014891",
     "dateKind": "article",
-    "sharedFirstWith": "Nayeong Kong"
+    "sharedFirstWith": "Nayeong Kong",
+    "metrics": {
+      "ifUrl": "https://wos-journal.info/journalid/14192",
+      "jif": 4.6,
+      "qUrl": "https://www.peeref.com/en/journals/1272/bmc-psychiatry",
+      "cats": [
+        "PSYCHIATRY Q1"
+      ],
+      "q": "Q1"
+    }
   },
   {
     "title": "Sphingolipid metabolism-related genes B4GALNT1 and CERS4 as prognostic biomarkers in lung adenocarcinoma",
@@ -103,7 +148,16 @@
     "issue": "2026",
     "pmcid": "PMC12890170",
     "dateKind": "article",
-    "sharedFirstWith": "Jieun Jeon"
+    "sharedFirstWith": "Jieun Jeon",
+    "metrics": {
+      "ifUrl": "https://wos-journal.info/journalid/14784",
+      "jif": 2.8,
+      "qUrl": "https://www.peeref.com/en/journals/6775/plos-one",
+      "cats": [
+        "MULTIDISCIPLINARY SCIENCES Q2"
+      ],
+      "q": "Q2"
+    }
   },
   {
     "title": "Plasma EV miR-186-5p as an Early Biomarker and Regulator of IFN-α-Mediated Oxidative and β-Cell Dysfunction in Prediabetes",
@@ -119,7 +173,18 @@
     ],
     "issue": "2026-01-23",
     "pmcid": "PMC12937789",
-    "dateKind": "article"
+    "dateKind": "article",
+    "metrics": {
+      "ifUrl": "https://wos-journal.info/journalid/472",
+      "jif": 8.2,
+      "qUrl": "https://www.peeref.com/journals/10625/antioxidants",
+      "cats": [
+        "BIOCHEMISTRY & MOLECULAR BIOLOGY Q1",
+        "CHEMISTRY, MEDICINAL Q1",
+        "FOOD SCIENCE & TECHNOLOGY Q1"
+      ],
+      "q": "Q1"
+    }
   },
   {
     "title": "Plasma Mucin-1 as a Potential Biomarker for Diabetic Peripheral Neuropathy in Type 2 Diabetes",
@@ -135,7 +200,16 @@
     ],
     "issue": "2026-01-12",
     "pmcid": "PMC12839277",
-    "dateKind": "article"
+    "dateKind": "article",
+    "metrics": {
+      "ifUrl": "https://wos-journal.info/journalid/7112",
+      "jif": 5.6,
+      "qUrl": "https://www.peeref.com/journals/10620/biomolecules",
+      "cats": [
+        "BIOCHEMISTRY & MOLECULAR BIOLOGY Q1"
+      ],
+      "q": "Q1"
+    }
   },
   {
     "title": "Characterization of Korean Colorectal Cancer Reveals Novel Driver Gene and Clinically Relevant Mutations",
@@ -153,7 +227,16 @@
     "issue": "2026-01",
     "pmcid": "PMC12783921",
     "dateKind": "article",
-    "sharedFirstWith": "Dong Min Lim"
+    "sharedFirstWith": "Dong Min Lim",
+    "metrics": {
+      "ifUrl": "https://wos-journal.info/journalid/12862",
+      "jif": 14.1,
+      "qUrl": "https://www.peeref.com/en/journals/31125/medcomm",
+      "cats": [
+        "MEDICINE, RESEARCH & EXPERIMENTAL Q1"
+      ],
+      "q": "Q1"
+    }
   },
   {
     "title": "Extracellular vesicle miR-425-5p promotes visceral fat reduction via DACT1 suppression in SGLT2i-treated diabetes",
@@ -169,7 +252,16 @@
     ],
     "issue": "2025",
     "pmcid": "PMC12723516",
-    "dateKind": "article"
+    "dateKind": "article",
+    "metrics": {
+      "ifUrl": "https://wos-journal.info/journalid/7121",
+      "jif": 5.7,
+      "qUrl": "https://www.peeref.com/en/journals/10214/frontiers-in-endocrinology",
+      "cats": [
+        "ENDOCRINOLOGY & METABOLISM Q1"
+      ],
+      "q": "Q1"
+    }
   },
   {
     "title": "Identification of Poor Prognostic Markers in Triple-Negative Breast Cancer Using Whole Exome Sequencing",
@@ -187,7 +279,14 @@
     "issue": "2025-12",
     "pmcid": "PMC12768588",
     "dateKind": "publisher",
-    "correspondingWith": "Jee Yeon Kim"
+    "correspondingWith": "Jee Yeon Kim",
+    "metrics": {
+      "ifUrl": "https://www.wos-journal.info/journalid/16523",
+      "jif": 3.6,
+      "pct": 60.4,
+      "q": "Q2",
+      "category": "ONCOLOGY"
+    }
   },
   {
     "title": "Western diet-induced visceral adipose tissue inflammation promotes Alzheimer’s disease pathology via microglial activation in a mouse model",
@@ -205,7 +304,17 @@
     ],
     "issue": "2025",
     "pmcid": "PMC12521253",
-    "dateKind": "article"
+    "dateKind": "article",
+    "metrics": {
+      "ifUrl": "https://wos-journal.info/journalid/9316",
+      "jif": 5.2,
+      "qUrl": "https://www.peeref.com/en/journals/8814/frontiers-in-aging-neuroscience",
+      "cats": [
+        "GERIATRICS & GERONTOLOGY Q1",
+        "NEUROSCIENCES Q1"
+      ],
+      "q": "Q1"
+    }
   },
   {
     "title": "Cytokine-Related Genes and Inflammatory Profiles as Potential Biomarkers in Major Depressive Disorder",
@@ -223,7 +332,16 @@
     "issue": "2025-08",
     "pmcid": "PMC12370437",
     "dateKind": "article",
-    "correspondingWith": "Hojun Lee"
+    "correspondingWith": "Hojun Lee",
+    "metrics": {
+      "ifUrl": "https://www.bioxbio.com/journal/PSYCHIAT-INVEST",
+      "jif": 2,
+      "qUrl": "https://www.peeref.com/journals/6991/psychiatry-investigation",
+      "cats": [
+        "PSYCHIATRY Q3"
+      ],
+      "q": "Q3"
+    }
   },
   {
     "title": "Placental Transcriptomic Analysis in Retinopathy of Prematurity Reactivation After Anti-VEGF Treatment",
@@ -235,13 +353,22 @@
     "pmid": "40749864",
     "type": "Article",
     "topics": [
-      "기타 질환·노출"
+      "안과"
     ],
     "lesson": "bulk",
     "issue": "2025-11",
     "pmcid": "",
     "dateKind": "article",
-    "equalWith": "Ji Hye Jang"
+    "equalWith": "Ji Hye Jang",
+    "metrics": {
+      "ifUrl": "https://www.wos-journal.info/journalid/11461",
+      "jif": 4.7,
+      "qUrl": "https://www.peeref.com/en/journals/442/american-journal-of-ophthalmology",
+      "cats": [
+        "OPHTHALMOLOGY Q1"
+      ],
+      "q": "Q1"
+    }
   },
   {
     "title": "Profiling Cytokines According to the Presence or Absence of Small-for-Gestational Age Using Amniotic Fluid Retrieved During Cesarean Section From Pregnant Women With Early-Onset Preeclampsia",
@@ -254,11 +381,20 @@
     "type": "Article",
     "topics": [
       "면역·염증",
-      "기타 질환·노출"
+      "산과·주산기"
     ],
     "issue": "2025-09-01",
     "pmcid": "PMC12401738",
-    "dateKind": "publisher"
+    "dateKind": "publisher",
+    "metrics": {
+      "ifUrl": "https://wos-journal.info/journalid/11564",
+      "jif": 3.2,
+      "qUrl": "https://www.peeref.com/journals/4722/journal-of-korean-medical-science",
+      "cats": [
+        "MEDICINE, GENERAL & INTERNAL Q1"
+      ],
+      "q": "Q1"
+    }
   },
   {
     "title": "Association of Fc gamma-binding protein rs1464897604 polymorphism with bronchiolitis obliterans syndrome in lung transplant recipients",
@@ -275,7 +411,14 @@
     "issue": "2025-10",
     "pmcid": "",
     "dateKind": "article",
-    "firstOnlyByline": true
+    "firstOnlyByline": true,
+    "metrics": {
+      "ifUrl": "https://wos-journal.info/journalid/11759",
+      "jif": 6.7,
+      "pct": 95.3,
+      "q": "Q1",
+      "category": "Multiple"
+    }
   },
   {
     "title": "Time-dependent reduction of somatic variants in lichen striatus as evidence for the clearance of mutated skin cells",
@@ -287,12 +430,21 @@
     "pmid": "39894366",
     "type": "Article",
     "topics": [
-      "기타 질환·노출"
+      "피부과"
     ],
     "lesson": "variant",
     "issue": "2025-06",
     "pmcid": "",
-    "dateKind": "article"
+    "dateKind": "article",
+    "metrics": {
+      "ifUrl": "https://www.wos-journal.info/journalid/11678",
+      "jif": 12.3,
+      "qUrl": "https://www.peeref.com/en/journals/5228/journal-of-the-american-academy-of-dermatology",
+      "cats": [
+        "DERMATOLOGY Q1"
+      ],
+      "q": "Q1"
+    }
   },
   {
     "title": "Uncovering NK cell sabotage in gut diseases via single cell transcriptomics",
@@ -305,12 +457,21 @@
     "type": "Article",
     "topics": [
       "면역·염증",
-      "기타 질환·노출"
+      "소화기"
     ],
     "lesson": "single",
     "issue": "2025",
     "pmcid": "PMC11698320",
-    "dateKind": "article"
+    "dateKind": "article",
+    "metrics": {
+      "ifUrl": "https://wos-journal.info/journalid/14784",
+      "jif": 2.8,
+      "qUrl": "https://www.peeref.com/en/journals/6775/plos-one",
+      "cats": [
+        "MULTIDISCIPLINARY SCIENCES Q2"
+      ],
+      "q": "Q2"
+    }
   },
   {
     "title": "Integrative Genomic and Transcriptomic Analysis in Acute Interstitial Pneumonia",
@@ -328,7 +489,17 @@
     "issue": "2024-12",
     "pmcid": "PMC11619155",
     "dateKind": "publisher",
-    "sharedFirstWith": "Donghee Kwak"
+    "sharedFirstWith": "Donghee Kwak",
+    "metrics": {
+      "ifUrl": "https://wos-journal.info/journalid/13045",
+      "jif": 4.7,
+      "qUrl": "https://www.peeref.com/journals/4269/journal-of-cellular-and-molecular-medicine",
+      "cats": [
+        "CELL BIOLOGY Q2",
+        "MEDICINE, RESEARCH & EXPERIMENTAL Q2"
+      ],
+      "q": "Q2"
+    }
   },
   {
     "title": "Periostin in bronchiolitis Obliterans syndrome after lung transplant",
@@ -345,7 +516,17 @@
     "issue": "2024-09-27",
     "pmcid": "PMC11477235",
     "dateKind": "article",
-    "sharedFirstWith": "Hye Ju Yeo"
+    "sharedFirstWith": "Hye Ju Yeo",
+    "metrics": {
+      "ifUrl": "https://wos-journal.info/journalid/7028",
+      "jif": 5.6,
+      "qUrl": "https://www.peeref.com/en/journals/3812/international-journal-of-molecular-sciences",
+      "cats": [
+        "BIOCHEMISTRY & MOLECULAR BIOLOGY Q1",
+        "CHEMISTRY, MULTIDISCIPLINARY Q2"
+      ],
+      "q": "Q1"
+    }
   },
   {
     "title": "Comparison of genetic and epigenetic profiles of periodontitis according to the presence of type 2 diabetes",
@@ -363,7 +544,16 @@
     "issue": "2024-07",
     "pmcid": "PMC11187843",
     "dateKind": "article",
-    "sharedFirstWith": "Hansong Lee"
+    "sharedFirstWith": "Hansong Lee",
+    "metrics": {
+      "ifUrl": "https://wos-journal.info/journalid/12862",
+      "jif": 14.1,
+      "qUrl": "https://www.peeref.com/en/journals/31125/medcomm",
+      "cats": [
+        "MEDICINE, RESEARCH & EXPERIMENTAL Q1"
+      ],
+      "q": "Q1"
+    }
   },
   {
     "title": "Predicting prognosis through the discovery of specific biomarkers according to colorectal cancer lymph node metastasis",
@@ -380,7 +570,16 @@
     "issue": "2023",
     "pmcid": "PMC10408476",
     "dateKind": "article",
-    "sharedFirstWith": "Sung Won Park"
+    "sharedFirstWith": "Sung Won Park",
+    "metrics": {
+      "ifUrl": "https://wos-journal.info/journalid/7182",
+      "jif": 3.1,
+      "qUrl": "https://www.peeref.com/journals/9358/american-journal-of-cancer-research",
+      "cats": [
+        "ONCOLOGY Q2"
+      ],
+      "q": "Q2"
+    }
   },
   {
     "title": "Single-cell analysis of platelets from patients with periodontitis and diabetes",
@@ -398,7 +597,17 @@
     "lesson": "single",
     "issue": "2023-02",
     "pmcid": "PMC10099319",
-    "dateKind": "article"
+    "dateKind": "article",
+    "metrics": {
+      "ifUrl": "https://www.wos-journal.info/journalid/7176",
+      "jif": 3.5,
+      "qUrl": "https://www.peeref.com/journals/27481/research-and-practice-in-thrombosis-and-haemostasis",
+      "cats": [
+        "HEMATOLOGY Q2",
+        "PERIPHERAL VASCULAR DISEASE Q2"
+      ],
+      "q": "Q2"
+    }
   },
   {
     "title": "DeepCIA: a novel deep-learning model for cancer type identification using class activation map via transcription factor expression",
@@ -416,7 +625,16 @@
     "lesson": "bulk",
     "issue": "2022",
     "pmcid": "PMC9827098",
-    "dateKind": "article"
+    "dateKind": "article",
+    "metrics": {
+      "ifUrl": "https://wos-journal.info/journalid/7182",
+      "jif": 3.1,
+      "qUrl": "https://www.peeref.com/journals/9358/american-journal-of-cancer-research",
+      "cats": [
+        "ONCOLOGY Q2"
+      ],
+      "q": "Q2"
+    }
   },
   {
     "title": "Risk stratification of patients with right-sided colorectal cancer based on the tumor-infiltrating M1 macrophage",
@@ -434,7 +652,16 @@
     "issue": "2022",
     "pmcid": "PMC9827086",
     "dateKind": "article",
-    "sharedFirstWith": "Dong Min Lim"
+    "sharedFirstWith": "Dong Min Lim",
+    "metrics": {
+      "ifUrl": "https://wos-journal.info/journalid/7182",
+      "jif": 3.1,
+      "qUrl": "https://www.peeref.com/journals/9358/american-journal-of-cancer-research",
+      "cats": [
+        "ONCOLOGY Q2"
+      ],
+      "q": "Q2"
+    }
   },
   {
     "title": "Differential microbiota network in gingival tissues between periodontitis and periodontitis with diabetes",
@@ -451,7 +678,17 @@
     ],
     "issue": "2022",
     "pmcid": "PMC9755495",
-    "dateKind": "article"
+    "dateKind": "article",
+    "metrics": {
+      "ifUrl": "https://wos-journal.info/journalid/7105",
+      "jif": 5.5,
+      "qUrl": "https://www.peeref.com/en/journals/9444/frontiers-in-cellular-and-infection-microbiology",
+      "cats": [
+        "IMMUNOLOGY Q2",
+        "MICROBIOLOGY Q1"
+      ],
+      "q": "Q1"
+    }
   },
   {
     "title": "Single-cell RNA sequencing reveals rebalancing of immunological response in patients with periodontitis after non-surgical periodontal therapy",
@@ -469,7 +706,16 @@
     "lesson": "single",
     "issue": "2022-11-03",
     "pmcid": "PMC9635198",
-    "dateKind": "article"
+    "dateKind": "article",
+    "metrics": {
+      "ifUrl": "https://wos-journal.info/journalid/19538",
+      "jif": 9.7,
+      "qUrl": "https://www.peeref.com/en/journals/5392/journal-of-translational-medicine",
+      "cats": [
+        "MEDICINE, RESEARCH & EXPERIMENTAL Q1"
+      ],
+      "q": "Q1"
+    }
   },
   {
     "title": "Role of PCK2 in the proliferation of vascular smooth muscle cells in neointimal hyperplasia",
@@ -486,7 +732,16 @@
     "issue": "2022",
     "pmcid": "PMC9379418",
     "dateKind": "article",
-    "sharedFirstWith": "Dai Sik Ko"
+    "sharedFirstWith": "Dai Sik Ko",
+    "metrics": {
+      "ifUrl": "https://wos-journal.info/journalid/15202",
+      "jif": 11.7,
+      "qUrl": "https://www.peeref.com/en/journals/3676/international-journal-of-biological-sciences",
+      "cats": [
+        "BIOCHEMISTRY & MOLECULAR BIOLOGY Q1"
+      ],
+      "q": "Q1"
+    }
   },
   {
     "title": "Author Correction: Genetic factors affecting dopaminergic deterioration during the premotor stage of Parkinson disease",
@@ -522,7 +777,16 @@
     "issue": "2022",
     "pmcid": "PMC8822582",
     "dateKind": "article",
-    "sharedFirstWith": "Eun Jung Kwon"
+    "sharedFirstWith": "Eun Jung Kwon",
+    "metrics": {
+      "ifUrl": "https://wos-journal.info/journalid/7121",
+      "jif": 5.7,
+      "qUrl": "https://www.peeref.com/en/journals/10214/frontiers-in-endocrinology",
+      "cats": [
+        "ENDOCRINOLOGY & METABOLISM Q1"
+      ],
+      "q": "Q1"
+    }
   },
   {
     "title": "Molecular differences between stable idiopathic pulmonary fibrosis and its acute exacerbation",
@@ -539,7 +803,17 @@
     "issue": "2021-12-30",
     "pmcid": "",
     "dateKind": "article",
-    "sharedFirstWith": "Hye Ju Yeo"
+    "sharedFirstWith": "Hye Ju Yeo",
+    "metrics": {
+      "ifUrl": "https://wos-journal.info/journalid/16108",
+      "jif": 4.1,
+      "qUrl": "https://www.peeref.com/journals/2940/frontiers-in-bioscience-landmark",
+      "cats": [
+        "BIOCHEMISTRY & MOLECULAR BIOLOGY Q2",
+        "CELL BIOLOGY Q2"
+      ],
+      "q": "Q2"
+    }
   },
   {
     "title": "Genetic factors affecting dopaminergic deterioration during the premotor stage of Parkinson disease",
@@ -556,7 +830,16 @@
     "issue": "2021-11-26",
     "pmcid": "PMC8626486",
     "dateKind": "article",
-    "relatedPMID": "35264601"
+    "relatedPMID": "35264601",
+    "metrics": {
+      "ifUrl": "https://www.wos-journal.info/journalid/17384",
+      "jif": 8.5,
+      "qUrl": "https://www.peeref.com/en/journals/10871/npj-parkinsons-disease",
+      "cats": [
+        "NEUROSCIENCES Q1"
+      ],
+      "q": "Q1"
+    }
   },
   {
     "title": "SOCS3 is related to cell proliferation in neuronal tissue: an integrated analysis of bioinformatics and experiments",
@@ -572,7 +855,16 @@
     ],
     "issue": "2021",
     "pmcid": "PMC8502821",
-    "dateKind": "article"
+    "dateKind": "article",
+    "metrics": {
+      "ifUrl": "https://www.frontiersin.org/journals/genetics",
+      "jif": 3,
+      "qUrl": "https://www.peeref.com/en/journals/10211/frontiers-in-genetics",
+      "cats": [
+        "GENETICS & HEREDITY Q2"
+      ],
+      "q": "Q2"
+    }
   },
   {
     "title": "Novel deep learning-based survival prediction for oral cancer by analyzing tumor-infiltrating lymphocyte profiles through CIBERSORT",
@@ -590,7 +882,14 @@
     ],
     "issue": "2021-03-29",
     "pmcid": "",
-    "dateKind": "article"
+    "dateKind": "article",
+    "metrics": {
+      "ifUrl": "https://wos-journal.info/journalid/459",
+      "jif": 6.2,
+      "pct": 82,
+      "q": "Q1",
+      "category": "Multiple"
+    }
   },
   {
     "title": "FRZB as a key molecule in abdominal aortic aneurysm progression affecting vascular integrity",
@@ -606,7 +905,14 @@
     ],
     "issue": "2021-01-29",
     "pmcid": "PMC7789806",
-    "dateKind": "article"
+    "dateKind": "article",
+    "metrics": {
+      "ifUrl": "https://wos-journal.info/journalid/14433",
+      "jif": 4.5,
+      "pct": 68.6,
+      "q": "Q2",
+      "category": "Multiple"
+    }
   },
   {
     "title": "Identification of prognostic mRNAs in metastatic cutaneous melanoma",
@@ -622,7 +928,14 @@
     ],
     "issue": "2020-12",
     "pmcid": "",
-    "dateKind": "issue"
+    "dateKind": "issue",
+    "metrics": {
+      "ifUrl": "https://www.wos-journal.info/journalid/15940",
+      "jif": 1.8,
+      "pct": 38.4,
+      "q": "Q3",
+      "category": "Multiple"
+    }
   },
   {
     "title": "Lrrc17 is linked to prognosis of ovarian cancer through a p53-dependent anti-apoptotic function",
@@ -638,7 +951,16 @@
     ],
     "issue": "2020-10",
     "pmcid": "",
-    "dateKind": "issue"
+    "dateKind": "issue",
+    "metrics": {
+      "ifUrl": "https://wos-journal.info/journalid/17942",
+      "jif": 1.8,
+      "qUrl": "https://www.peeref.com/journals/696/anticancer-research",
+      "cats": [
+        "ONCOLOGY Q4"
+      ],
+      "q": "Q4"
+    }
   },
   {
     "title": "Association between immunotherapy biomarkers and glucose metabolism from F-18 FDG PET.",
@@ -658,7 +980,11 @@
     "dateKind": "issue",
     "initials": true,
     "source": "https://www.europeanreview.org/wp/wp-content/uploads/8288-8295.pdf",
-    "sharedFirstWith": "Bum Soo Kim"
+    "sharedFirstWith": "Bum Soo Kim",
+    "metrics": {
+      "ifUrl": "https://wos-journal.info/journalid/14730",
+      "jif": null
+    }
   },
   {
     "title": "Prognostic role of high cathepsin D expression in breast cancer: a systematic review and meta-analysis",
@@ -676,7 +1002,14 @@
     "issue": "2020",
     "pmcid": "PMC7281710",
     "dateKind": "article",
-    "firstOnlyByline": true
+    "firstOnlyByline": true,
+    "metrics": {
+      "ifUrl": "https://wos-journal.info/journalid/11466",
+      "jif": 4.1,
+      "pct": 66.7,
+      "q": "Q2",
+      "category": "ONCOLOGY"
+    }
   },
   {
     "title": "A user-friendly, web-based integrative tool (ESurv) for survival analysis: development and validation study",
@@ -692,7 +1025,17 @@
     ],
     "issue": "2020-05-05",
     "pmcid": "PMC7238095",
-    "dateKind": "article"
+    "dateKind": "article",
+    "metrics": {
+      "ifUrl": "https://wos-journal.info/journalid/2667",
+      "jif": 8.2,
+      "qUrl": "https://www.peeref.com/en/journals/4803/journal-of-medical-internet-research",
+      "cats": [
+        "HEALTH CARE SCIENCES & SERVICES Q1",
+        "MEDICAL INFORMATICS Q1"
+      ],
+      "q": "Q1"
+    }
   },
   {
     "title": "Role of kif2c, a gene related to ALL relapse, in embryonic hematopoiesis in zebrafish",
@@ -708,7 +1051,17 @@
     ],
     "issue": "2020-04-28",
     "pmcid": "PMC7246619",
-    "dateKind": "article"
+    "dateKind": "article",
+    "metrics": {
+      "ifUrl": "https://wos-journal.info/journalid/7028",
+      "jif": 5.6,
+      "qUrl": "https://www.peeref.com/en/journals/3812/international-journal-of-molecular-sciences",
+      "cats": [
+        "BIOCHEMISTRY & MOLECULAR BIOLOGY Q1",
+        "CHEMISTRY, MULTIDISCIPLINARY Q2"
+      ],
+      "q": "Q1"
+    }
   },
   {
     "title": "MicroRNA-98 is a prognostic factor for asbestos-induced mesothelioma",
@@ -724,7 +1077,18 @@
     ],
     "issue": "2020-02-01",
     "pmcid": "",
-    "dateKind": "article"
+    "dateKind": "article",
+    "metrics": {
+      "ifUrl": "https://www.wos-journal.info/journalid/15855",
+      "jif": 2.4,
+      "qUrl": "https://www.peeref.com/journals/5387/journal-of-toxicology-and-environmental-health-part-a-current-issues",
+      "cats": [
+        "ENVIRONMENTAL SCIENCES Q3",
+        "PUBLIC, ENVIRONMENTAL & OCCUPATIONAL HEALTH Q2",
+        "TOXICOLOGY Q3"
+      ],
+      "q": "Q2"
+    }
   },
   {
     "title": "Risk of metastatic pheochromocytoma and paraganglioma in SDHx mutation carriers: a systematic review and updated meta-analysis",
@@ -741,6 +1105,13 @@
     ],
     "issue": "2020-04",
     "pmcid": "",
-    "dateKind": "article"
+    "dateKind": "article",
+    "metrics": {
+      "ifUrl": "https://wos-journal.info/journalid/7183",
+      "jif": 3.4,
+      "pct": 65.1,
+      "q": "Q2",
+      "category": "GENETICS & HEREDITY"
+    }
   }
 ]
