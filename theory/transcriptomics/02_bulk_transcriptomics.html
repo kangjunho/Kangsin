@@ -4,13 +4,19 @@
 <head>
 <script defer="" src="../../assets/js/analytics.js"></script>
 <meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>02. Bulk Transcriptomics - Kang’s Bioinformatics</title>
+<title>Bulk RNA-seq과 마이크로어레이의 차이 | Kang's Bioinformatics</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
 <link href="../../assets/css/style.css" rel="stylesheet"/><link href="../../assets/css/theory-course.css" rel="stylesheet"/>
 <link href="../../assets/css/common-layout.css" rel="stylesheet"/>
 <script defer="" src="../../assets/js/common-layout.js"></script>
-<style>.story-ko{color:#526477;font-size:.96em}.story-sub{color:#245b91;font-weight:600;margin-top:-.3rem}.story-bridge{border-left:3px solid #779dc4;padding:.8rem 1rem;background:#f1f6fb;margin:1.4rem 0}.story-bridge p:last-child{margin-bottom:0}.story-timeline{border-left:2px solid #a9bfd5;padding-left:1.2rem}.story-timeline article{margin:1.3rem 0}.story-timeline h3{font-size:1.12rem}.story-model{padding:1rem;background:#f3f7fb;border:1px solid #d6e2ee;border-radius:8px}.story-model input{width:100%}.story-model output{font-weight:bold;color:#245b91}.story-svg{width:100%;height:auto;max-width:720px;display:block;margin:auto}.story-quiz details{padding:.6rem;border-bottom:1px solid #dce4ed}</style><style>header.course-hero p,header.course-hero .lead{color:#334e68!important;opacity:1!important} .story-ko{color:#26384a;font-size:1em} .chapter-section p{line-height:1.85} .case-study{margin:1.5rem 0;padding:1.25rem;border:1px solid #d7e3ef;border-radius:10px;background:#f8fbfe} .case-study h3{font-size:1.15rem;color:#174f82} .chapter-question{font-weight:600;color:#174f82;border-left:3px solid #739cc4;padding:.7rem 1rem;background:#edf4fa;margin:1rem 0}</style><link rel="canonical" href="https://kangjunho.github.io/Kangsin/theory/transcriptomics/02_bulk_transcriptomics.html"/>
-<meta name="description" content="Bulk RNA-seq과 마이크로어레이의 발현 측정 방식과 전사체 데이터 해석의 기초를 배웁니다."/>
+<style>.story-ko{color:#526477;font-size:.96em}.story-sub{color:#245b91;font-weight:600;margin-top:-.3rem}.story-bridge{border-left:3px solid #779dc4;padding:.8rem 1rem;background:#f1f6fb;margin:1.4rem 0}.story-bridge p:last-child{margin-bottom:0}.story-timeline{border-left:2px solid #a9bfd5;padding-left:1.2rem}.story-timeline article{margin:1.3rem 0}.story-timeline h3{font-size:1.12rem}.story-model{padding:1rem;background:#f3f7fb;border:1px solid #d6e2ee;border-radius:8px}.story-model input{width:100%}.story-model output{font-weight:bold;color:#245b91}.story-svg{width:100%;height:auto;max-width:720px;display:block;margin:auto}.story-quiz details{padding:.6rem;border-bottom:1px solid #dce4ed}</style><style>header.course-hero p,header.course-hero .lead{color:#334e68!important;opacity:1!important} .story-ko{color:#26384a;font-size:1em} .chapter-section p{line-height:1.85} .case-study{margin:1.5rem 0;padding:1.25rem;border:1px solid #d7e3ef;border-radius:10px;background:#f8fbfe} .case-study h3{font-size:1.15rem;color:#174f82} .chapter-question{font-weight:600;color:#174f82;border-left:3px solid #739cc4;padding:.7rem 1rem;background:#edf4fa;margin:1rem 0}</style>
+
+<meta name="description" content="발현 강도와 리드 수가 어떻게 측정되는지 비교하고 서로 다른 플랫폼의 발현량을 해석할 때 주의할 점을 배웁니다.">
+<link rel="canonical" href="https://kangjunho.github.io/Kangsin/theory/transcriptomics/02_bulk_transcriptomics.html">
+<meta property="og:title" content="Bulk RNA-seq과 마이크로어레이의 차이 | Kang's Bioinformatics">
+<meta property="og:description" content="발현 강도와 리드 수가 어떻게 측정되는지 비교하고 서로 다른 플랫폼의 발현량을 해석할 때 주의할 점을 배웁니다.">
+<meta property="og:url" content="https://kangjunho.github.io/Kangsin/theory/transcriptomics/02_bulk_transcriptomics.html">
+<meta property="og:type" content="article">
 </head>
 <body>
 <nav aria-label="Main navigation" id="kang-site-nav"><div class="ks-inner"><div class="ks-links ks-open"><a href="../../index.html">Home</a> <a href="../../about.html">About</a> <a href="../../publications.html">Publications</a> <a href="../../research-code.html">Research &amp; Code</a> <a href="../../e-learning.html">E-learning</a> <a href="../../bioinformatics-analysis.html">Bioinformatics Analysis</a> <a href="../../contact.html">Contact</a></div></div></nav>
