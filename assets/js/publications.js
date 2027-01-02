@@ -16,7 +16,7 @@ function showCounts(){
   const el=document.getElementById('cit-'+id);
   if(!el)continue;
   if(typeof n==='number'){el.textContent=n+'회 · Europe PMC';continue}
-  el.textContent=n.count+'회 · Scholar · '+n.date;
+  el.textContent=n.count===null?'수 미표기 · Scholar · '+n.date:n.count+'회 · Scholar · '+n.date;
   el.closest('a').href='https://scholar.google.com/citations?view_op=view_citation&user=Q2EsteoAAAAJ&citation_for_view='+encodeURIComponent(n.id);
  }
 }
@@ -74,7 +74,7 @@ function init(rows){
  metric(articles.length,'Articles');metric(totals[0],'First-author papers');metric(totals[1],'Corresponding-author papers');
  fetch('https://raw.githubusercontent.com/kangjunho/Kangsin/main/data/scholar-metrics.json',{cache:'no-cache',signal:AbortSignal.timeout(8000)}).then(res=>{if(!res.ok)throw Error();return res.json()}).catch(()=>fetchData('scholar-metrics')).then(m=>{
  for(const [id,p] of Object.entries(m.papers||{})){
-  if(/^Q2EsteoAAAAJ:[\w-]+$/.test(p.id)&&Number.isInteger(p.count)&&p.count>=0)citations.set(id,p);
+  if(/^Q2EsteoAAAAJ:[\w-]+$/.test(p.id)&&(p.count===null||(Number.isInteger(p.count)&&p.count>=0)))citations.set(id,p);
  }
  showCounts();
  metric(m.citations,'Citations');metric(m.hIndex,'h-index');metric(m.i10Index,'i10-index');$('snapshot').textContent='Google Scholar · '+m.updated+' 기준';

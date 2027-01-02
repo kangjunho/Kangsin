@@ -35,10 +35,15 @@ def sync(data, rows, old, date):
                 continue
             key = next(iter(choices))
         n = (by_id[key].get('cited_by') or {}).get('value')
-        if type(n) is not int or n<0 or key in used:
+        if n is None and previous.get('count') is not None:
+            continue
+        if (n is not None and (type(n) is not int or n<0)) or key in used:
             continue
         used.add(key)
         papers[pmid] = dict(id=key,count=n,date=date)
+    for key,a in by_id.items():
+        if key not in used:
+            print('Unmatched Scholar:',key,repr(a['title'])[:250])
     print('Current matches:',len(papers),'of',sum(r['type']=='Article' for r in rows))
     if len(papers)<20 or len(papers)<0.8*len(old.get('papers',{})):
         raise ValueError('Too few matches, preserving previous snapshot')
