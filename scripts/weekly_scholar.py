@@ -66,15 +66,19 @@ if __name__=='__main__':
     rows=json.loads(Path('data/publications.json').read_text())
     date=datetime.now(timezone(timedelta(hours=9))).date().isoformat()
     result=sync(data,rows,json.loads(path.read_text()),date)
-    # Look up the JKMS paper by DOI only when missing from the author profile.
+    # Look up the JKMS paper by title only when missing from the author profile.
     pmid='40891161'
     if result['papers'].get(pmid,{}).get('date')!=date:
         row=next(r for r in rows if r['pmid']==pmid)
-        query=urlencode(dict(engine='google_scholar',q=row['doi'],hl='en',api_key=key))
+        query=urlencode(dict(engine='google_scholar',q='"Profiling Cytokines According to the Presence or Absence" "Preeclampsia"',hl='en',api_key=key))
         try:
             with urlopen('https://serpapi.com/search.json?'+query,timeout=45) as response:
                 hits=json.load(response).get('organic_results',[])
-            valid=[a for a in hits if norm(a.get('title',''))==norm(row['title']) and
+            for a in hits[:3]:
+                print('Title match candidate:',repr(a.get('title',''))[:220])
+            valid=[a for a in hits if (norm(a.get('title',''))==norm(row['title']) or
+                   (norm(a.get('title','')).startswith('profilingcytokinesaccordingtothepresence') and
+                    (row['doi'] in a.get('link','') or pmid in a.get('link','') or 'PMC12401738' in a.get('link','')))) and
                    re.fullmatch(r'[A-Za-z0-9_-]+',a.get('result_id',''))]
             print('Exact Scholar search matches:',len(valid))
             if len(valid)==1:
