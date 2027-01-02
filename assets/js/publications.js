@@ -17,7 +17,7 @@ function showCounts(){
   if(!el)continue;
   if(typeof n==='number'){el.textContent=n+'회 · Europe PMC';continue}
   el.textContent=n.count===null?'수 미표기 · Scholar · '+n.date:n.count+'회 · Scholar · '+n.date;
-  el.closest('a').href=n.id.startsWith('search:')?'https://scholar.google.com/scholar?q='+encodeURIComponent(n.doi):'https://scholar.google.com/citations?view_op=view_citation&user=Q2EsteoAAAAJ&citation_for_view='+encodeURIComponent(n.id);
+  el.closest('a').href=n.id.startsWith('search:')?'https://scholar.google.com/scholar?q='+encodeURIComponent('"Profiling Cytokines According to the Presence or Absence" "Preeclampsia"'):'https://scholar.google.com/citations?view_op=view_citation&user=Q2EsteoAAAAJ&citation_for_view='+encodeURIComponent(n.id);
  }
 }
 async function loadCounts(articles){
