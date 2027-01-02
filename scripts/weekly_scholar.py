@@ -76,7 +76,12 @@ if __name__=='__main__':
                 hits=json.load(response).get('organic_results',[])
             for a in hits[:3]:
                 print('Title match candidate:',repr(a.get('title',''))[:220])
-            valid=[a for a in hits if (norm(a.get('title',''))==norm(row['title']) or
+            def truncated(a):
+                prefix=norm(a.get('title',''))
+                info=norm(a.get('publication_info',{}).get('summary',''))
+                return (len(prefix)>=110 and norm(row['title']).startswith(prefix)
+                        and '2025' in info and 'shin' in info)
+            valid=[a for a in hits if (truncated(a) or norm(a.get('title',''))==norm(row['title']) or
                    (norm(a.get('title','')).startswith('profilingcytokinesaccordingtothepresence') and
                     (row['doi'] in a.get('link','') or pmid in a.get('link','') or 'PMC12401738' in a.get('link','')))) and
                    re.fullmatch(r'[A-Za-z0-9_-]+',a.get('result_id',''))]
