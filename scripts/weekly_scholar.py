@@ -66,4 +66,22 @@ if __name__=='__main__':
     rows=json.loads(Path('data/publications.json').read_text())
     date=datetime.now(timezone(timedelta(hours=9))).date().isoformat()
     result=sync(data,rows,json.loads(path.read_text()),date)
+    # Look up the JKMS paper by DOI only when missing from the author profile.
+    pmid='40891161'
+    if result['papers'].get(pmid,{}).get('date')!=date:
+        row=next(r for r in rows if r['pmid']==pmid)
+        query=urlencode(dict(engine='google_scholar',q=row['doi'],hl='en',api_key=key))
+        try:
+            with urlopen('https://serpapi.com/search.json?'+query,timeout=45) as response:
+                hits=json.load(response).get('organic_results',[])
+            valid=[a for a in hits if norm(a.get('title',''))==norm(row['title']) and
+                   re.fullmatch(r'[A-Za-z0-9_-]+',a.get('result_id',''))]
+            print('Exact Scholar search matches:',len(valid))
+            if len(valid)==1:
+                hit=valid[0]
+                n=hit.get('inline_links',{}).get('cited_by',{}).get('total')
+                if (type(n) is int and n>=0) or (n is None and result['papers'].get(pmid,{}).get('count') is None):
+                    result['papers'][pmid]=dict(id='search:'+hit['result_id'],date=date,count=n,doi=row['doi'])
+        except Exception:
+            print('DOI lookup unavailable, keeping prior data')
     path.write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n')
