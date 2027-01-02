@@ -14,7 +14,10 @@ const citations=new Map();
 function showCounts(){
  for(const [id,n] of citations){
   const el=document.getElementById('cit-'+id);
-  if(el)el.textContent=n+'회';
+  if(!el)continue;
+  if(typeof n==='number'){el.textContent=n+'회 · Europe PMC';continue}
+  el.textContent=n.count+'회 · Scholar · '+n.date;
+  el.closest('a').href='https://scholar.google.com/citations?view_op=view_citation&user=Q2EsteoAAAAJ&citation_for_view='+encodeURIComponent(n.id);
  }
 }
 async function loadCounts(articles){
@@ -26,7 +29,7 @@ async function loadCounts(articles){
    const res=await fetch('https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=50&query='+encodeURIComponent(query),{referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000)});
    if(!res.ok)continue;
    for(const hit of (await res.json()).resultList.result){
-    if(batch.includes(hit.id)&&Number.isInteger(hit.citedByCount)&&hit.citedByCount>=0)citations.set(hit.id,hit.citedByCount);
+    if(!citations.has(hit.id)&&batch.includes(hit.id)&&Number.isInteger(hit.citedByCount)&&hit.citedByCount>=0)citations.set(hit.id,hit.citedByCount);
    }
    showCounts();
   }catch{ /* The linked Europe PMC record remains available. */ }
@@ -69,9 +72,13 @@ function init(rows){
  add('year',years.slice().reverse());add('topic',[...new Set(rows.flatMap(x=>x.topics||[]))].sort((a,b)=>a.localeCompare(b,'ko')));
  const metric=(n,label)=>{const m=document.createElement('div');m.className='pub-metric';const b=document.createElement('b');b.textContent=n;m.append(b,label);$('metrics').append(m)};
  metric(articles.length,'Articles');metric(totals[0],'First-author papers');metric(totals[1],'Corresponding-author papers');
- fetchData('scholar-metrics').then(m=>{
+ fetch('https://raw.githubusercontent.com/kangjunho/Kangsin/main/data/scholar-metrics.json',{cache:'no-cache',signal:AbortSignal.timeout(8000)}).then(res=>{if(!res.ok)throw Error();return res.json()}).catch(()=>fetchData('scholar-metrics')).then(m=>{
+ for(const [id,p] of Object.entries(m.papers||{})){
+  if(/^Q2EsteoAAAAJ:[\w-]+$/.test(p.id)&&Number.isInteger(p.count)&&p.count>=0)citations.set(id,p);
+ }
+ showCounts();
  metric(m.citations,'Citations');metric(m.hIndex,'h-index');metric(m.i10Index,'i10-index');$('snapshot').textContent='Google Scholar · '+m.updated+' 기준';
- }).catch(()=>{$('snapshot').textContent='인용 지표를 불러오지 못했습니다.'});
+ }).catch(()=>{$('snapshot').textContent='인용 지표를 불러오지 못했습니다.'}).finally(()=>loadCounts(articles.filter(r=>!citations.has(r.pmid))));
  const stacks=nums=>nums.map((n,i)=>'<i class="c'+i+'" style="flex:'+n+'"></i>').join('');
  const summary=nums=>roles.map((r,i)=>r+' '+nums[i]).join(', ');
  const button=(id,value,html,label)=>{const b=document.createElement('button');b.type='button';b.innerHTML=html;b.title=label;b.setAttribute('aria-label',label);b.dataset.key=id;b.dataset.val=value;b.onclick=()=>{$(id).value=$(id).value===value?'':value;render()};return b};
@@ -90,7 +97,7 @@ function init(rows){
  $('list').innerHTML=list.map(({r,html})=>{const y=(r.issue||r.date).slice(0,4);let header=last===y?'':'<h2 class="pub-year">'+Number(y)+'</h2>';last=y;return header+html}).join('')||'<p class="empty">조건에 맞는 논문이 없습니다. 검색어나 필터를 변경해 보세요.</p>';
  showCounts();
  }
- loadCounts(articles);
+
  $('search').oninput=render;controls.forEach(id=>$(id).onchange=render);
  $('reset').onclick=()=>{[...controls,'search'].forEach(id=>$(id).value='');render();$('search').focus()};
  render();$('controls').hidden=false;$('impact').hidden=false;
