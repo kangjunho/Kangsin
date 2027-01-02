@@ -1,0 +1,64 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한국인 대장암 WGS 연구와 경로별 변이 분석 실습 | Kang's Bioinformatics</title>
+<meta name="description" content="한국인 대장암 환자 197명의 종양·정상 조직 전장유전체 연구를 읽고 모의 데이터와 R로 경로별 변이 보유 환자 비율을 계산합니다.">
+<link rel="canonical" href="https://kangjunho.github.io/Kangsin/research/crc-wgs/"><link rel="stylesheet" href="../../assets/css/common-layout.css"><script defer src="../../assets/js/common-layout.js"></script><script defer src="../../assets/js/analytics.js"></script><style>*{box-sizing:border-box}body{margin:0;background:#f6f9fc;color:#163452;font:16px/1.75 system-ui,"Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}main{max-width:1120px;margin:auto;padding:26px 0 68px}main a{color:#105e9b;text-underline-offset:4px}h1,h2,h3,p{margin:0 0 12px}h1,h2,h3{line-height:1.4;letter-spacing:-.035em}h1{font-size:clamp(28px,4vw,44px);color:white}h2{font-size:clamp(21px,3vw,28px)}h3{font-size:18px}section,main header{border-radius:18px;padding:clamp(18px,3.4vw,40px);margin-top:20px;background:white;border:1px solid #dce6ef;scroll-margin-top:96px}main header{background:linear-gradient(115deg,#102c51,#155969);color:#ecfaff}main header p{max-width:720px}main header small{color:#9fead9}small,.ey{color:#226479;font-weight:700;letter-spacing:.06em;font-size:13px;display:block;margin-bottom:8px}.btns,.jump{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.btns a,button,.jump a{font:inherit;font-weight:650;font-size:14px;border:1px solid #c4d7e8;border-radius:8px;padding:9px 14px;color:#124b7d;background:white;text-decoration:none;cursor:pointer}.btns a:first-child{background:#a8f2e1;border-color:#a8f2e1;color:#103c48}button:hover,.btns a:hover,.jump a:hover{box-shadow:0 0 0 2px #54b5ae}main :focus-visible{outline:3px solid #f09825;outline-offset:3px}.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0}.cols div,.note{background:#eff6fb;padding:17px;border-radius:12px}.cols b{display:block;color:#116b70;margin-bottom:6px}.note{border-left:4px solid #148878;margin-top:18px;background:#eaf8f5}.bar{display:grid;grid-template-columns:90px 1fr 48px;align-items:center;gap:10px;font:600 14px/2 system-ui}.bar span{height:13px;background:#edf2f6;border-radius:4px}.bar i{display:block;height:100%;border-radius:4px;background:#2469a0}.bar:first-child i{background:#138475}.bar strong{text-align:right}figure{margin:18px 0}figcaption,summary{font-size:14px;color:#466078}summary{cursor:pointer;padding:10px 0;font-weight:700}details{border-top:1px solid #dbe6ed;margin-top:10px}table{width:100%;table-layout:fixed;text-align:center;border-spacing:4px;font-size:14px}th:first-child{width:85px;text-align:left}td button{display:block;width:100%;padding:6px 0;background:#f2f6fb;color:#59728a}td button[aria-pressed=true]{background:#17609b;color:white}td,th{padding:0}tfoot td{color:#087565;font-weight:bold}output{display:block;font-size:18px;font-weight:700}pre{background:#102843;color:#eef9ff;padding:18px;overflow:auto;border-radius:12px;font-size:14px;line-height:1.65}#source{font-size:14px} @media(max-width:710px){.cols{grid-template-columns:1fr}body{font-size:15px}th:first-child{width:63px}table{font-size:11px;border-spacing:2px}.jump a{padding:7px 9px}td button{min-height:40px}.bar{grid-template-columns:78px 1fr 40px}}</style></head>
+<body><nav id="kang-site-nav" aria-label="Main navigation"></nav><main>
+<a href="../../research-code.html#study-41522471">← Research &amp; Code</a>
+<header><small>GENOMICS　 /　 MEDCOMM 2026</small><h1>한국인 대장암의 전장유전체 분석</h1>
+<p>한 환자의 종양에서 같은 신호전달 경로에 속하는 변이가 세 개 발견됐습니다. 이 환자는 경로별 변이 빈도를 계산할 때 몇 번 세어야 할까요?</p>
+<div class="btns"><a href="#practice">모의 데이터로 확인하기 ↓</a><a href="https://doi.org/10.1002/mco2.70584">논문 원문 ↗</a></div></header>
+<nav class="jump" aria-label="연구 목차"><a href="#study">01 연구 설계</a><a href="#figure">02 Figure 읽기</a><a href="#practice">03 모의 실습</a><a href="#code">04 R 코드</a></nav>
+<section id="study"><small>01　STUDY DESIGN</small><h2>종양과 정상 조직을 왜 짝지어 비교할까요?</h2>
+<p>환자마다 태어날 때부터 가진 유전적 변이가 다릅니다. 같은 환자의 정상 조직을 함께 분석하면 종양에서 새로 생긴 체세포 변이를 구별하는 데 도움이 됩니다. 이 연구는 한국인 대장암 환자 197명의 종양과 대응 정상 조직을 전장유전체 시퀀싱(WGS)으로 분석했습니다.</p>
+<div class="cols"><div><b>1　종양과 정상 조직 비교</b>환자별로 두 조직의 염기서열을 비교해 체세포 변이 후보를 찾습니다.</div><div><b>2　변이 선별과 주석</b>읽힌 횟수와 염기 품질 등을 확인하고, 변이가 어떤 유전자에 영향을 미치는지 정리합니다.</div><div><b>3　환자 단위로 집계</b>변이 목록을 환자별로 묶어 경로별 빈도를 구하고, 임상 특성에 따라 변이 양상을 비교합니다.</div></div>
+<p>논문에서는 변이 주석에 FUNCOTATOR를 사용했고, R의 maftools로 변이 양상과 유전자 쌍의 동시 발생 또는 상호 배타성을 분석했습니다.</p></section>
+<section id="figure"><small>02　PUBLISHED RESULTS　 /　 FIGURE 1</small><h2>어떤 경로에서 변이가 자주 관찰됐을까요?</h2>
+<p>그 경로에 속한 유전자 중 하나 이상에 변이가 있는 환자의 비율입니다. 같은 환자가 WNT와 RTK–RAS 양쪽에 포함될 수 있어 막대를 모두 더하면 100%를 넘습니다.</p>
+<figure><div class="bar">WNT<span><i style="width:86%"></i></span><strong>86%</strong></div><div class="bar">RTK–RAS<span><i style="width:81%"></i></span><strong>81%</strong></div><div class="bar">P53<span><i style="width:76%"></i></span><strong>76%</strong></div><div class="bar">NOTCH<span><i style="width:58%"></i></span><strong>58%</strong></div><div class="bar">HIPPO<span><i style="width:54%"></i></span><strong>54%</strong></div><div class="bar">PI3K–AKT<span><i style="width:37%"></i></span><strong>37%</strong></div><div class="bar">MYC<span><i style="width:23%"></i></span><strong>23%</strong></div><div class="bar">TGF-β<span><i style="width:18%"></i></span><strong>18%</strong></div><div class="bar">Cell cycle<span><i style="width:12%"></i></span><strong>12%</strong></div><div class="bar">NRF2<span><i style="width:5%"></i></span><strong>5%</strong></div><figcaption>한국인 대장암 환자 197명 기준. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12783921/">논문</a>의 Figure 1 관련 본문에서 보고한 반올림 비율로 다시 그렸습니다.</figcaption></figure>
+<div class="note"><b>WNT 86%를 읽는 법</b><br>환자의 86%에서 연구진이 정한 WNT 경로 유전자에 변이가 관찰됐다는 뜻입니다. 변이 빈도만으로 경로의 활성화 여부를 판단할 수는 없습니다.</div>
+<h3 style="margin-top:26px">다른 그림에서 확인할 질문</h3>
+<details><summary>Figure 2　어떤 염색체 구간에서 복제 수가 달라졌을까?</summary>한 염기의 변화와 달리 복제 수 변이(CNV)는 DNA 구간의 사본 수가 늘거나 줄어든 경우입니다. 원형 그림의 염색체 위치를 따라가며 증가와 감소가 반복되는 구간을 구분해 보세요.</details>
+<details><summary>Figure 3　변이가 매우 많은 종양을 따로 보면 어떨까?</summary>논문에서는 종양변이부담(TMB)이 12를 초과한 18명(약 9%)을 고변이군으로 분류했습니다. 두 집단의 크기가 다르므로 변이가 있는 사람 수와 각 집단에서 차지하는 비율을 구분해 보세요. 이 기준은 해당 연구의 분석 기준입니다.</details>
+<details><summary>Figure 4　KRAS 변이가 있는 종양에서는 무엇을 비교할까?</summary>전체의 41%에서 KRAS 변이가 관찰됐습니다. KRAS 변이 유무로 집단을 나눈 뒤 다른 유전자 변이가 함께 나타나는 양상을 비교합니다.</details>
+<details><summary>Figures 5–6　성별과 발병 연령에 따라 무엇이 다를까?</summary>성별로 나눈 그림과 발병 연령별 그림에서 각 집단의 분모를 먼저 확인하세요. 집단 간 빈도 차이만으로 성별이나 연령이 변이를 일으켰다고 결론지을 수 없습니다.</details></section>
+<section id="practice"><small>03　SIMULATION　 /　 모의 데이터</small><h2>변이 표시 6개가 왜 환자 5명일까요?</h2>
+<p>아래 표는 설명을 위해 만든 가상 환자 8명과 WNT 경로 유전자 3개입니다. 각 열이 환자 한 명이고, ●는 해당 유전자에 변이가 하나 이상 있다는 뜻입니다. 모든 칸에서 변이를 판정할 수 있다고 가정합니다.</p>
+<table id="matrix"><caption>유전자별 변이 유무 · 칸을 눌러 변경</caption><thead><tr><th>유전자</th><th scope="col">S01</th><th scope="col">S02</th><th scope="col">S03</th><th scope="col">S04</th><th scope="col">S05</th><th scope="col">S06</th><th scope="col">S07</th><th scope="col">S08</th></tr></thead><tbody><tr><th scope="row">APC</th><td><button aria-label="S01 APC 변이"></button></td><td><button aria-label="S02 APC 변이"></button></td><td><button aria-label="S03 APC 변이"></button></td><td><button aria-label="S04 APC 변이"></button></td><td><button aria-label="S05 APC 변이"></button></td><td><button aria-label="S06 APC 변이"></button></td><td><button aria-label="S07 APC 변이"></button></td><td><button aria-label="S08 APC 변이"></button></td></tr><tr><th scope="row">CTNNB1</th><td><button aria-label="S01 CTNNB1 변이"></button></td><td><button aria-label="S02 CTNNB1 변이"></button></td><td><button aria-label="S03 CTNNB1 변이"></button></td><td><button aria-label="S04 CTNNB1 변이"></button></td><td><button aria-label="S05 CTNNB1 변이"></button></td><td><button aria-label="S06 CTNNB1 변이"></button></td><td><button aria-label="S07 CTNNB1 변이"></button></td><td><button aria-label="S08 CTNNB1 변이"></button></td></tr><tr><th scope="row">AXIN2</th><td><button aria-label="S01 AXIN2 변이"></button></td><td><button aria-label="S02 AXIN2 변이"></button></td><td><button aria-label="S03 AXIN2 변이"></button></td><td><button aria-label="S04 AXIN2 변이"></button></td><td><button aria-label="S05 AXIN2 변이"></button></td><td><button aria-label="S06 AXIN2 변이"></button></td><td><button aria-label="S07 AXIN2 변이"></button></td><td><button aria-label="S08 AXIN2 변이"></button></td></tr></tbody><tfoot><tr><th>집계</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tfoot></table>
+<div class="note"><output id="result" aria-live="polite"></output>경로별 비율 = 변이가 한 개 이상 있는 환자 수 ÷ 전체 평가 환자 수 × 100</div>
+<p style="margin-top:18px">먼저 S01의 APC를 꺼 보세요. CTNNB1 변이가 남아 있어 환자 수는 그대로입니다. 이어서 S01의 CTNNB1도 끄면 4명만 남아 비율이 50%로 바뀝니다.</p>
+<button id="reset">처음 상태로 복원</button><noscript>실습과 코드 생성에는 자바스크립트가 필요합니다.</noscript></section>
+<section id="code"><small>04　R PRACTICE</small><h2>같은 계산을 R에서 확인하기</h2><p>표의 현재 상태에 맞춰 코드가 바뀝니다. R에서는 환자가 행이고 유전자가 열입니다. <code>rowSums(m) &gt; 0</code>으로 환자마다 변이가 하나라도 있는지 확인한 뒤, 그 결과의 평균을 구합니다.</p>
+<pre id="rcode" tabindex="0"></pre><button id="download">현재 예제 저장 (.R)</button>　<a href="CRC_WGS_pathway_demo.R" download>초기 예제 (.R)</a><p style="margin-top:14px">추가 패키지 없이 R에서 실행할 수 있습니다. 초기값의 예상 출력은 marks 6, patients 5, percent 62.5입니다. 실습 범위는 경로별 집계 원리이며 실제 환자 자료나 논문 분석용 원본 코드는 포함하지 않습니다.</p></section>
+<section id="source"><small>REFERENCE</small><h2>논문과 자료 출처</h2><p lang="en">Characterization of Korean Colorectal Cancer Reveals Novel Driver Gene and Clinically Relevant Mutations. <i>MedComm</i> 7(1), e70584 (2026).</p>
+<a href="https://doi.org/10.1002/mco2.70584">DOI 10.1002/mco2.70584</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/41522471/">PubMed</a> · <a href="../../publications.html#pmid-41522471">전체 저자와 인용 정보</a></section>
+</main><footer id="kang-site-footer"></footer><script>const genes=['APC','CTNNB1','AXIN2'];
+const initial=['11100000','10010000','00001000'];
+const cells=[...document.querySelectorAll('#matrix button')];
+function update(){
+ const sets=genes.map((_,g)=>cells.slice(g*8,g*8+8).map(b=>Number(b.getAttribute('aria-pressed')==='true')));
+ const counts=sets[0].map((_,i)=>sets.reduce((n,row)=>n+row[i],0));
+ const n=counts.filter(Boolean).length;
+ document.querySelectorAll('tfoot td').forEach((td,i)=>td.textContent=counts[i]?'포함':'–');
+ document.getElementById('result').textContent='변이 표시 '+counts.reduce((a,b)=>a+b,0)+'개 · 해당 환자 '+n+' / 8명 ('+n*12.5+'%)';
+ document.getElementById('rcode').textContent=[
+ '# 모의 데이터 | 행은 환자, 열은 유전자',
+ 'm <- data.frame(',
+ ...genes.map((g,i)=>'  '+g+' = c('+sets[i].join(', ')+')'+(i<2?',':'')),
+ ')',
+ 'rownames(m) <- sprintf("S%02d", seq_len(nrow(m)))',
+ 'stopifnot(!anyNA(m), all(as.matrix(m) %in% c(0, 1)))',
+ 'hit <- rowSums(m) > 0',
+ 'print(m)',
+ 'print(c(marks = sum(as.matrix(m)), patients = sum(hit), percent = 100 * mean(hit)))',
+ 'stopifnot(sum(hit) == '+n+')',
+ ''].join('\n');
+}
+function set(b,v){b.setAttribute('aria-pressed',String(v));b.textContent=v?'●':'–'}
+function reset(){cells.forEach((b,i)=>set(b,initial[Math.floor(i/8)][i%8]==='1'));update()}
+cells.forEach(b=>b.onclick=()=>{set(b,b.getAttribute('aria-pressed')!=='true');update()});
+document.getElementById('reset').onclick=reset;
+document.getElementById('download').onclick=()=>{
+ const url=URL.createObjectURL(new Blob([document.getElementById('rcode').textContent],{type:'text/plain;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download='CRC_WGS_pathway_demo.R';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
+};
+reset();</script></body></html>
