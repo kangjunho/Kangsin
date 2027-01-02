@@ -1,250 +1,28 @@
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-  <script defer src="../assets/js/analytics.js"></script>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Cutadapt로 WGS 어댑터 서열 제거하기 | Kang's Bioinformatics</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/css/style.css" />
-  <style>
-    pre { position: relative; background: #f8f9fa; padding: 1rem; border-radius: 6px; }
-    .copy-btn { position: absolute; top: 6px; right: 6px; font-size: 0.8rem; }
-    code { white-space: pre; }
-    .note { font-size: .95rem; color:#444; }
-    .qc-img { width:100%; border:1px solid #e5e7eb; border-radius:6px; }
-    /* Q30 팁 카드 */
-    .tip-card { border-left: 4px solid #0d6efd; background: #f8fbff; }
-    .tip-card .tip-title { font-weight: 700; color:#0d6efd; }
-  </style>
-<link rel="stylesheet" href="../assets/css/common-layout.css">
-<script defer src="../assets/js/common-layout.js"></script>
-<meta name="description" content="시퀀싱 리드에 남은 어댑터 서열을 Cutadapt로 제거하고 정렬에 사용할 FASTQ 파일을 준비합니다.">
-<link rel="canonical" href="https://kangjunho.github.io/Kangsin/wgs/02_trimming.html">
-<meta property="og:title" content="Cutadapt로 WGS 어댑터 서열 제거하기 | Kang's Bioinformatics">
-<meta property="og:description" content="시퀀싱 리드에 남은 어댑터 서열을 Cutadapt로 제거하고 정렬에 사용할 FASTQ 파일을 준비합니다.">
-<meta property="og:url" content="https://kangjunho.github.io/Kangsin/wgs/02_trimming.html">
-<meta property="og:type" content="article">
-</head>
-<body>
-<nav id="kang-site-nav" aria-label="Main navigation"><div class="ks-inner"><div class="ks-links ks-open"><a href="../index.html">Home</a> <a href="../about.html">About</a>  <a href="../publications.html">Publications</a> <a href="../research-code.html">Research &amp; Code</a> <a href="../e-learning.html">E-learning</a> <a href="../bioinformatics-analysis.html">Bioinformatics Analysis</a> <a href="../contact.html">Contact</a></div></div></nav>
-
-  <div class="container py-5">
-    <h1 class="mb-3">Step 02. Adapter Trimming (Cutadapt)</h1>
-    <p class="lead">
-      페어드엔드 FASTQ(<code>R1</code>/<code>R2</code>)에서 Illumina 어댑터 서열을 제거합니다. 기본 쓰레드는 <b>20</b>을 사용합니다.
-      자세한 사용법은 공식 문서(<a href="https://cutadapt.readthedocs.io/en/stable/" target="_blank" rel="noopener">Cutadapt User Guide</a>)를 참고하세요.
-    </p>
-    <hr/>
-
-    <h3>0) 시작하기 전에</h3>
-    <p class="note">Conda 환경을 활성화하면 터미널 프롬프트 앞에 보통 <code>(wgs_env)</code>처럼 환경명이 표시됩니다.</p>
-    <pre><button class="btn btn-sm btn-outline-primary copy-btn" onclick="copyCode(this)">Copy</button><code>
-# Conda 환경 활성화
-conda activate wgs_env
-
-# 프롬프트 예시 (환경명이 괄호로 표시됨)
-# (wgs_env) kang@host:~/path/to/fastq$
-</code></pre>
-
-    <h3 class="mt-4">1) 입력 데이터 & 어댑터 서열</h3>
-    <ul>
-      <li><b>페어드엔드(PE)</b> 샘플은 파일이 2개로 구성됩니다:
-        <code>SAMPLE_R1.fastq.gz</code> (Forward/Read1), <code>SAMPLE_R2.fastq.gz</code> (Reverse/Read2)</li>
-      <li>일반적인 Illumina TruSeq 어댑터:
-        <ul>
-          <li>R1 어댑터(Forward): <code>AGATCGGAAGAGCACACGTCTGAACTCCAGTCA</code></li>
-          <li>R2 어댑터(Reverse): <code>AGATCGGAAGAGCGTCGTGTAGGGAAAGAGTGT</code></li>
-        </ul>
-      </li>
-    </ul>
-
-    <p class="note">원한다면 압축 FASTQ에서 어댑터 서열이 보이는지 간단히 확인할 수 있습니다(빠른 스폿 체크).</p>
-    <pre><button class="btn btn-sm btn-outline-primary copy-btn" onclick="copyCode(this)">Copy</button><code>
-# R1에서 Forward 어댑터 검색 (gzip 압축 파일에는 zgrep 권장)
-zgrep -a 'AGATCGGAAGAGCACACGTCTGAACTCCAGTCA' sample1_1.fastq.gz | head
-
-# R2에서 Reverse 어댑터 검색
-zgrep -a 'AGATCGGAAGAGCGTCGTGTAGGGAAAGAGTGT' sample1_2.fastq.gz | head
-
-# 대화형으로 보고 싶다면:
-# zless sample1_1.fastq.gz   # 연 후에 /AGATCGG... 로 검색
-</code></pre>
-
-    <h3 class="mt-4">2) 변수 설정</h3>
-    <pre><button class="btn btn-sm btn-outline-primary copy-btn" onclick="copyCode(this)">Copy</button><code>
-# 공통 변수
-THREADS=20
-OUTDIR="/home/kang/God_Nas/WGS_2nd/Trimmed_fastq"
-mkdir -p "${OUTDIR}"
-
-# 어댑터 서열
-ADAPTER_FWD="AGATCGGAAGAGCACACGTCTGAACTCCAGTCA"
-ADAPTER_REV="AGATCGGAAGAGCGTCGTGTAGGGAAAGAGTGT"
-</code></pre>
-
-    <h3 class="mt-4">3) 배치 실행 스크립트 (<code>run_cutadapt.sh</code>)</h3>
-    <p class="note">현재 폴더의 <code>*_R1.fastq.gz</code>를 기준으로 페어(R2)를 찾아 일괄 처리합니다.</p>
-    <pre><button class="btn btn-sm btn-outline-primary copy-btn" onclick="copyCode(this)">Copy</button><code>
-#!/usr/bin/env bash
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Step 02 · Raw QC와 선택적 트리밍 | WGS · Kang's Bioinformatics</title><meta name="description" content="FastQC에 빨간 표시가 보이면 무조건 잘라야 할까요? FastQC · MultiQC · Cutadapt"><link rel="canonical" href="https://kangjunho.github.io/Kangsin/wgs/02_trimming.html"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"><link rel="stylesheet" href="../assets/css/common-layout.css"><link rel="stylesheet" href="tutorial.css?v=20270102"><script defer src="../assets/js/analytics.js"></script><script defer src="../assets/js/common-layout.js"></script></head><body><nav id="kang-site-nav" aria-label="Main navigation"><div class="ks-inner"><div class="ks-links ks-open"><a href="../index.html">Home</a> <a href="../about.html">About</a>  <a href="../publications.html">Publications</a> <a href="../research-code.html">Research &amp; Code</a> <a href="../e-learning.html">E-learning</a> <a href="../bioinformatics-analysis.html">Bioinformatics Analysis</a> <a href="../contact.html">Contact</a></div></div></nav><main class="container"><div class="wtop"><a href="index.html">← WGS Tutorial</a><a href="index.html#branches">분석 경로 보기</a></div><header><div class="step-badge">STEP 02 / 09　 ·　 공통 전처리</div><h1>Raw QC와 선택적 트리밍</h1><p>FastQC · MultiQC · Cutadapt</p></header>
+<div class="wlinks"><a href="#theory">이론</a><a href="#practice">실습</a><a href="#review">결과 점검</a></div>
+<section id="theory"><div class="part-title">Part 1. Theoretical Background</div><h2>FastQC에 빨간 표시가 보이면 무조건 잘라야 할까요?</h2><p>처음에는 원본을 그대로 검사합니다. 한 read 안에서 위치별로 나타나는 현상과 특정 lane이나 배치에서 반복되는 현상을 구분합니다. 오류가 생긴 원인에 따라 필요한 조치가 달라집니다.</p><h3>Per base sequence quality</h3><p>가로축은 염기를 읽은 순서, 세로축은 품질입니다. 중앙값과 하위 사분위수를 같이 봅니다. R2 끝의 일부만 낮은 경우와 양쪽 전 구간이 함께 무너진 경우를 구분합니다. 후자는 말단 절단만으로 해결하기 어렵습니다.</p><h3>Adapter content와 insert size</h3><p>150 bp씩 읽는데 DNA 조각이 120 bp라면 끝의 약 30 bp에서 어댑터를 읽을 수 있습니다. 말단에서 누적 곡선이 상승하고 과대표현 서열이 실제 키트 어댑터와 일치하는지 확인합니다. R1과 R2에 적용할 방향도 확인하세요.</p><h3>GC·N·중복도</h3><p>GC 분포의 두 번째 봉우리는 추가 서열 집단을 의심할 단서입니다. 과대표현 서열과 lane 정보를 대조합니다. 특정 주기에 N이 급증하면 같은 run의 다른 시료를 확인합니다. 서열 기반 중복 경고는 정렬 후 좌표 기반 중복률과 구분합니다.</p><h3>실습 예시 · 어느 쪽을 다시 볼까요?</h3><div class="pair"><figure><div class="meter"><i style="height:80%">40</i><i style="height:80%">40</i><i style="height:80%">40</i><i style="height:80%">40</i><i style="height:80%">40</i></div><figcaption>R1 · 10 bp 구간별 품질, 모두 Q40</figcaption></figure><figure><div class="meter"><i style="height:80%">40</i><i style="height:80%">40</i><i style="height:80%">40</i><i style="height:80%">40</i><i class="low" style="height:20%">10</i></div><figcaption>R2 · 마지막 10 bp에서 Q10</figcaption></figure></div><p>Step 00 종양 모의 파일의 설정값입니다. 실제 FastQC에서는 각 위치에 여러 read의 분포가 그려집니다. 품질과 어댑터를 먼저 별개로 읽은 뒤 비교하세요.</p></section>
+<section id="practice"><div class="part-title">Part 2. Hands-on Practice</div><h2>FastQC · MultiQC · Cutadapt</h2><p>먼저 qc/raw/report의 MultiQC와 각 FastQC HTML을 엽니다. 기본 예제는 원본을 심볼릭 링크로 연결합니다. 어댑터가 확인된 경우에만 키트에 맞는 ADAPTER_R1과 ADAPTER_R2를 설정하고 해당 검체에서 trim=yes로 바꿉니다. -m 35는 연습용입니다. 한쪽이라도 더 짧으면 쌍 전체가 제외됩니다. 재실행은 새 출력 폴더에서 진행하세요.</p><div class="warn"><b>실행 전</b>　Step 01의 준비 사항을 확인합니다. 프로젝트 루트에서 새 Bash 세션을 사용하고 환경과 입력 경로를 확인하세요. 이미 결과가 있다면 별도 작업 폴더를 사용하세요.</div><div class="copybar"><span>Bash · 1</span><button type="button">복사</button></div><pre tabindex="0"><code>set -e
+conda activate wgs_lab
 set -euo pipefail
-
-THREADS=20
-OUTDIR="/home/kang/God_Nas/WGS_2nd/Trimmed_fastq"
-mkdir -p "${OUTDIR}"
-
-ADAPTER_FWD="AGATCGGAAGAGCACACGTCTGAACTCCAGTCA"
-ADAPTER_REV="AGATCGGAAGAGCGTCGTGTAGGGAAAGAGTGT"
-
-shopt -s nullglob
-for R1 in *_R1.fastq.gz; do
-  SAMPLE="$(basename "${R1}" _R1.fastq.gz)"
-  R2="${SAMPLE}_R2.fastq.gz"
-
-  if [[ ! -f "${R2}" ]]; then
-    echo "[WARN] ${SAMPLE}: paired R2 not found. Skip." >&2
-    continue
+fastqc -t 4 -o qc/raw raw/Case01_{T,N}_R{1,2}.fastq.gz
+multiqc qc/raw -o qc/raw/report</code></pre><div class="copybar"><span>Bash · 2</span><button type="button">복사</button></div><pre tabindex="0"><code>set -euo pipefail
+# 필요 없는 경우 그대로 연결. 필요한 검체만 trim=yes로 설정
+for s in Case01_T Case01_N; do
+  trim=no
+  # 예시: 종양만 필요하다면 다음 줄의 주석을 해제
+  # if [[ "$s" == Case01_T ]]; then trim=yes; fi
+  if [[ "$trim" == yes ]]; then
+    cutadapt -j 4 -a "${ADAPTER_R1:?set R1 adapter}" -A "${ADAPTER_R2:?set R2 adapter}" \
+      -m 35 --pair-filter=any -o "clean/${s}_R1.fastq.gz" -p "clean/${s}_R2.fastq.gz" \
+      "raw/${s}_R1.fastq.gz" "raw/${s}_R2.fastq.gz" &gt; "qc/${s}.cutadapt.txt"
+  else
+    for mate in 1 2; do
+      f="${s}_R${mate}.fastq.gz"
+      ln -s "../raw/$f" "clean/$f"
+    done
   fi
-
-  echo "[Cutadapt] ${SAMPLE}"
-  cutadapt -j "${THREADS}" \
-    -a "${ADAPTER_FWD}" \
-    -A "${ADAPTER_REV}" \
-    -o "${OUTDIR}/${SAMPLE}_R1.trimmed.fastq.gz" \
-    -p "${OUTDIR}/${SAMPLE}_R2.trimmed.fastq.gz" \
-    "${R1}" "${R2}"
+  python3 check_pairs.py "clean/${s}_R1.fastq.gz" "clean/${s}_R2.fastq.gz"
 done
-
-echo "All trimming jobs finished. Output: ${OUTDIR}"
-</code></pre>
-
-    <h3 class="mt-4">4) 실행</h3>
-    <pre><button class="btn btn-sm btn-outline-primary copy-btn" onclick="copyCode(this)">Copy</button><code>
-# 트리밍할 FASTQ들이 있는 폴더로 이동
-cd /path/to/fastq_folder
-
-# (wgs_env) 프롬프트 확인 후 실행
-chmod +x run_cutadapt.sh
-bash run_cutadapt.sh
-</code></pre>
-
-    <h3 class="mt-4">5) 출력물</h3>
-    <ul>
-      <li><code>${OUTDIR}/SAMPLE_R1.trimmed.fastq.gz</code></li>
-      <li><code>${OUTDIR}/SAMPLE_R2.trimmed.fastq.gz</code></li>
-    </ul>
-
-    <h3 class="mt-4">6) (옵션) 로그 저장 & 품질/길이 필터</h3>
-    <pre><button class="btn btn-sm btn-outline-primary copy-btn" onclick="copyCode(this)">Copy</button><code>
-# 로그 저장 예시: 각 샘플의 실행 리포트를 파일로 남김
-cutadapt -j "${THREADS}" \
-  -a "${ADAPTER_FWD}" -A "${ADAPTER_REV}" \
-  -o "${OUTDIR}/${SAMPLE}_R1.trimmed.fastq.gz" \
-  -p "${OUTDIR}/${SAMPLE}_R2.trimmed.fastq.gz" \
-  "${R1}" "${R2}" > "${OUTDIR}/${SAMPLE}.cutadapt.log" 2>&1
-
-# (선택) 추가 옵션 예시
-# -q 20 : Q20 미만의 말단 염기 트리밍
-# -m 30 : 길이 30bp 미만 리드는 버림
-# 예) cutadapt ... -q 20 -m 30 ...
-</code></pre>
-
-    <h3 class="mt-4">7) 품질 확인 (FastQC 전/후 비교)</h3>
-    <p>
-      트리밍 전/후로 <b>FastQC</b>를 실행해 품질 변화를 확인합니다.
-      여러 샘플의 리포트를 한 번에 모아보려면 <b>MultiQC</b>를 사용합니다.
-      FastQC 문서: <a href="https://www.bioinformatics.babraham.ac.uk/projects/fastqc/" target="_blank" rel="noopener">FastQC Home</a>
-    </p>
-
-    <h5 class="mt-3">실행 명령</h5>
-    <pre><button class="btn btn-sm btn-outline-primary copy-btn" onclick="copyCode(this)">Copy</button><code>
-# (전) 원본 FASTQ
-mkdir -p qc_raw
-fastqc -t 20 *.fastq.gz -o qc_raw
-
-# (후) 트리밍 FASTQ
-mkdir -p qc_trimmed
-fastqc -t 20 "${OUTDIR}"/*trimmed.fastq.gz -o qc_trimmed
-
-# (요약) MultiQC로 한 페이지에 모으기
-mkdir -p qc_multiqc
-multiqc qc_raw qc_trimmed -o qc_multiqc
-</code></pre>
-
-    <h5 class="mt-3">Per base sequence quality (전/후 비교)</h5>
-    <p class="note">
-      그래프의 <b>y축은 Phred 품질 점수(Q)</b>이며, <code>Q = -10·log10(p)</code> (p: 오류확률)입니다.
-      <b>Q20</b>≈1% 오류(99% 정확), <b>Q30</b>≈0.1% 오류(99.9% 정확)로 일반적으로 Q30 이상이면 양호합니다.
-      배경색은 FastQC 권고: <span class="text-success">초록</span>(좋음) / <span class="text-warning">노랑</span>(보통) / <span class="text-danger">빨강</span>(나쁨).
-    </p>
-
-    <!-- ▶ Q30 팁 카드 -->
-    <div class="card tip-card mb-3">
-      <div class="card-body">
-        <div class="tip-title mb-2">왜 Q30을 표준처럼 쓸까? (간단 계산)</div>
-        <ul class="mb-2">
-          <li>인간 WGS <b>30×</b> 기준: 약 <code>3×10<sup>9</sup> bp × 30 = 9×10<sup>10</sup></code> bases</li>
-          <li><b>Q20</b>(1% 오류) → 예상 에러 ≈ <code>0.01 × 90G = 0.9G</code> (약 9억)</li>
-          <li><b>Q30</b>(0.1% 오류) → 예상 에러 ≈ <code>0.001 × 90G = 90M</code> (약 9천만)</li>
-        </ul>
-        <p class="mb-0">동일 데이터라도 에러가 <b>10배</b> 차이 → 정렬 품질, 변이콜링 위양성/저빈도 변이 탐지에 큰 영향.  
-        그래서 실무에선 <b>“대부분 Q30 이상 + 말단 트리밍”</b>을 기본으로 사용합니다.</p>
-      </div>
-    </div>
-
-    <!-- 전/후 이미지를 좌우로 (Per base quality) -->
-    <div class="row g-3 align-items-start mb-3">
-      <div class="col-md-6">
-        <h6 class="text-center">Before trimming</h6>
-        <img src="../assets/images/adapter_content_before.png" class="qc-img" alt="FastQC before trimming (Per base quality)">
-      </div>
-      <div class="col-md-6">
-        <h6 class="text-center">After trimming</h6>
-        <img src="../assets/images/adapter_content_after.jpg" class="qc-img" alt="FastQC after trimming (Per base quality)">
-      </div>
-    </div>
-
-    <h5 class="mt-3">Adapter Content 확인 (전/후 비교)</h5>
-    <p class="note">
-      FastQC의 <b>Adapter Content</b> 모듈에서 위치별 어댑터 잔존 비율을 확인할 수 있습니다.
-      일반적으로 <b>트리밍 전</b>엔 특정 위치 이후 어댑터 비율이 상승하고, <b>트리밍 후</b>엔 0에 가깝게 떨어지는 것이 이상적입니다.
-    </p>
-    <div class="row g-3 align-items-start mb-4">
-      <div class="col-md-6">
-        <h6 class="text-center">Before trimming</h6>
-        <img src="../assets/images/adaptor_before.png" class="qc-img" alt="Adapter content before trimming">
-      </div>
-      <div class="col-md-6">
-        <h6 class="text-center">After trimming</h6>
-        <img src="../assets/images/adapter_after.png" class="qc-img" alt="Adapter content after trimming">
-      </div>
-    </div>
-
-    <div class="alert alert-info">
-      <b>요약:</b> 과거에는 read 말단 품질 저하나 타일/기계 이슈가 흔했지만,
-      최근에는 시퀀싱 장비·시약·라이브러리 준비 절차가 개선되어 <b>품질 이슈가 크게 줄었습니다</b>.
-      따라서 보통은 <b>어댑터 서열만 정확히 제거</b>해도 후속 분석(BWA 정렬, GATK 변이 호출)에 무리가 없습니다.
-      필요 시에만 추가적인 품질 트리밍(<code>-q</code>)이나 길이 필터(<code>-m</code>)를 적용하세요.
-    </div>
-
-    <div class="mt-4">
-      <a class="btn btn-outline-secondary" href="index.html">← Back to WGS Tutorial</a>
-      <a class="btn btn-primary" href="03_alignment.html">Next: Alignment →</a>
-      <a class="btn btn-link" href="https://cutadapt.readthedocs.io/en/stable/" target="_blank" rel="noopener">Cutadapt User Guide ↗</a>
-      <a class="btn btn-link" href="https://www.bioinformatics.babraham.ac.uk/projects/fastqc/" target="_blank" rel="noopener">FastQC ↗</a>
-    </div>
-  </div>
-
-  <script>
-    function copyCode(btn){
-      const code = btn.nextElementSibling.innerText;
-      navigator.clipboard.writeText(code).then(()=>{
-        const old = btn.innerText; btn.innerText = "Copied!";
-        setTimeout(()=>{ btn.innerText = old; }, 1800);
-      });
-    }
-  </script>
-
-<footer id="kang-site-footer"><div class="ks-inner"><div><strong>Kang's Bioinformatics</strong></div><div class="ks-links"><a href="../index.html">Home</a> <a href="../about.html">About</a>  <a href="../publications.html">Publications</a> <a href="../research-code.html">Research &amp; Code</a> <a href="../e-learning.html">E-learning</a> <a href="../bioinformatics-analysis.html">Bioinformatics Analysis</a> <a href="../contact.html">Contact</a></div></div></footer>
-</body>
-</html>
+fastqc -t 4 -o qc/clean clean/Case01_{T,N}_R{1,2}.fastq.gz
+multiqc qc/clean -o qc/clean/report</code></pre></section>
+<section id="review"><div class="part-title">Part 3. Results &amp; QC</div><h2>결과에서 확인할 것</h2><div class="wide"><table><thead><tr><th>항목</th><th>파일 또는 예시</th><th>판단과 다음 조치</th></tr></thead><tbody><tr><td>어댑터 감소</td><td>입력 100만 쌍 → 98만 쌍</td><td>98%를 유지했습니다. 길이 분포와 정렬 후 유효 염기 수가 유지되는지도 봅니다.</td></tr><tr><td>Q30 상승</td><td>90% → 97%, 염기 40% 손실</td><td>품질이 낮은 구간을 많이 버려도 비율은 오릅니다. 필터를 완화한 결과와 비교합니다.</td></tr><tr><td>한 lane만 이상</td><td>전체 GC 곡선이 다른 시료와 분리</td><td>합치기 전에 샘플 시트, 키트 및 해당 lane의 리포트를 다시 확인합니다.</td></tr></tbody></table></div><h3>이해도 확인</h3><details class="tip"><summary>R2 끝의 품질이 낮으면 어댑터가 있다는 뜻일까요?</summary><p>품질 저하와 특정 서열의 검출은 서로 다른 관찰입니다. 어댑터 증거가 없다면 임의의 서열을 잘라내지 않습니다.</p></details><div class="wlinks"><a href="https://www.bioinformatics.babraham.ac.uk/projects/fastqc/">공식 문서 ↗</a><a href="https://github.com/kangjunho/Kangsin/blob/763564a873a6662c579370ca41244c8bdb7cd538/wgs/02_trimming.html">이전 강의 원본 · 배치 예제 등</a></div></section><div class="wtop"><a href="01_setup.html">← Step 01</a><a href="index.html">전체 목차</a><a href="03_alignment.html">Step 03 →</a></div></main><footer id="kang-site-footer"><div class="ks-inner"><div><strong>Kang's Bioinformatics</strong></div><div class="ks-links"><a href="../index.html">Home</a> <a href="../about.html">About</a>  <a href="../publications.html">Publications</a> <a href="../research-code.html">Research &amp; Code</a> <a href="../e-learning.html">E-learning</a> <a href="../bioinformatics-analysis.html">Bioinformatics Analysis</a> <a href="../contact.html">Contact</a></div></div></footer><script>document.querySelectorAll('.copybar button').forEach(b=>b.onclick=async()=>{const e=b.parentNode.nextElementSibling;try{await navigator.clipboard.writeText(e.textContent);b.textContent='복사 완료'}catch{const r=document.createRange();r.selectNodeContents(e);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='선택됨 · Ctrl+C'}setTimeout(()=>b.textContent='복사',2000)})</script></body></html>

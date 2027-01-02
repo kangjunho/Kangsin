@@ -1,234 +1,28 @@
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-  <script defer src="../assets/js/analytics.js"></script>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>WGS 정렬 후처리와 중복 표시·BQSR | Kang's Bioinformatics</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/css/style.css" />
-  <style>
-    pre { position: relative; background:#f8f9fa; padding:1rem; border-radius:6px; }
-    .copy-btn { position:absolute; top:6px; right:6px; font-size:.8rem; }
-    code { white-space: pre; }
-    .note { color:#444; }
-    .tip-card { border-left:4px solid #0d6efd; background:#f8fbff; }
-    .tip-title { font-weight:700; color:#0d6efd; }
-    .mini { font-size:.95rem; color:#555; }
-    .math { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
-  </style>
-<link rel="stylesheet" href="../assets/css/common-layout.css">
-<script defer src="../assets/js/common-layout.js"></script>
-<meta name="description" content="MarkDuplicates로 중복 리드를 표시하고 염기 품질 점수를 재보정해 변이 탐지에 필요한 파일을 준비합니다.">
-<link rel="canonical" href="https://kangjunho.github.io/Kangsin/wgs/04_postproc.html">
-<meta property="og:title" content="WGS 정렬 후처리와 중복 표시·BQSR | Kang's Bioinformatics">
-<meta property="og:description" content="MarkDuplicates로 중복 리드를 표시하고 염기 품질 점수를 재보정해 변이 탐지에 필요한 파일을 준비합니다.">
-<meta property="og:url" content="https://kangjunho.github.io/Kangsin/wgs/04_postproc.html">
-<meta property="og:type" content="article">
-</head>
-<body>
-<nav id="kang-site-nav" aria-label="Main navigation"><div class="ks-inner"><div class="ks-links ks-open"><a href="../index.html">Home</a> <a href="../about.html">About</a>  <a href="../publications.html">Publications</a> <a href="../research-code.html">Research &amp; Code</a> <a href="../e-learning.html">E-learning</a> <a href="../bioinformatics-analysis.html">Bioinformatics Analysis</a> <a href="../contact.html">Contact</a></div></div></nav>
-
-<div class="container py-5">
-  <h1 class="mb-3">Step 04. Post-processing (MarkDuplicates & BQSR)</h1>
-  <p class="lead">
-    정렬된 BAM에서 <b>중복 리드</b>를 마킹하고(<b>MarkDuplicates</b>), 알려진 변이 사이트를 이용해
-    <b>BQSR(Base Quality Score Recalibration)</b>을 수행합니다. 기본 쓰레드는 <b>20</b>을 사용합니다.
-  </p>
-  <hr/>
-
-  <!-- A) 개요 -->
-  <h3>A) 왜 이 단계가 필요할까?</h3>
-  <ul>
-    <li><b>중복 마킹</b>: PCR/광학적 중복은 같은 분자에서 유래한 리드로, 변이 콜링에 편향을 줍니다.
-      <b>MarkDuplicates</b>는 이를 식별해 <code>FLAG</code>로 표시(제거 X)하고, 이후 분석에서 자동으로 제외되도록 합니다.</li>
-    <li><b>BQSR</b>: 염기 품질(Q)은 기기/배치/염기 맥락에 따라 체계적인 오차가 납니다. 
-      <b>BaseRecalibrator → ApplyBQSR</b>로 품질 점수를 보정하여 변이 콜 품질을 향상시킵니다.</li>
-  </ul>
-
-  <!-- A-1) BQSR 작동 원리 -->
-  <h3 class="mt-3">A-1) BQSR(품질 보정)의 작동 원리</h3>
-  <div class="card tip-card mb-3">
-    <div class="card-body">
-      <div class="tip-title mb-2">알려진 변이 사이트(known sites) + 경험적 오류확률 → 새 품질 점수</div>
-      <ul class="mb-3">
-        <li><b>목적:</b> 기기/배치/염기맥락 때문에 생기는 <b>체계적 오류</b>를 보정.</li>
-        <li><b>오류 집계:</b> <code>BaseRecalibrator</code>가 리드–레퍼런스 불일치를 세는데,
-          <u>알려진 변이 위치는 “진짜 변이”로 보고 제외</u>합니다. (진짜 변이를 오류로 세면 모델이 틀어짐)</li>
-        <li><b>경험적 오류확률 추정:</b>
-          <div class="ms-3">
-            <div class="math">p_emp = (불일치 수) / (검사한 염기 수)</div>
-            <div class="math">Q_emp = -10 · log10(p_emp)</div>
-          </div>
-        </li>
-        <li><b>공변량(covariates)별 보정:</b> 리드그룹/사이클(염기 위치)/염기 맥락(k-mer)/보고된 Q 등을
-          계층적 가산 모델로 학습하여 <b>ΔQ</b>를 추정하고, <code>ApplyBQSR</code> 단계에서 새 품질로 바꿉니다.
-          <div class="mini mt-1">직관: “기계가 Q30이라 했지만 이 조건에선 경험적으로 Q27쯤이네 → 조정”.</div>
-        </li>
-      </ul>
-      <div class="alert alert-info mb-0">
-        <b>결론:</b> BQSR은 <u>경험적 빈도 → 오류확률 → Phred Q</u>로 환산하는 <b>확률적(통계적) 보정</b>이며,
-        known sites는 “<b>오류 집계에서 빼주는 마스크</b>” 역할을 합니다.
-      </div>
-    </div>
-  </div>
-
-  <!-- B) 입력/전제 -->
-  <h3 class="mt-4">B) 입력 & 전제</h3>
-  <ul class="note">
-    <li>이전 단계 산출물: <code>aln/SAMPLE.sorted.bam</code> (+ <code>.bai</code>).</li>
-    <li>레퍼런스: <code>Homo_sapiens_assembly38.fasta</code> (+ <code>.fai</code>, <code>.dict</code>).</li>
-    <li>Known sites(예, hg38): <code>dbsnp_146.hg38.vcf.gz</code>, <code>Mills_and_1000G_gold_standard.indels.hg38.vcf.gz</code>, 
-      <code>1000G_phase1.snps.high_confidence.hg38.vcf.gz</code> (각각 <code>.tbi</code> 인덱스 필요).</li>
-  </ul>
-
-  <!-- C) 경로/변수 -->
-  <h3 class="mt-4">C) 공통 변수 설정</h3>
-  <pre><button class="btn btn-sm btn-outline-primary copy-btn" onclick="copyCode(this)">Copy</button><code>
-# 스레드 & 경로
-THREADS=20
-REF_DIR="/home/kang/raw_data/gatk_bundle/v0"
-REF="${REF_DIR}/Homo_sapiens_assembly38.fasta"
-
-IN="/home/kang/God_Nas/WGS_2nd/aln"          # 03단계 출력 위치
-OUT="/home/kang/God_Nas/WGS_2nd/postproc"    # 04단계 출력 위치
-mkdir -p "${OUT}"
-
-# Known sites (gzip + .tbi 필요)
-DBSNP="${REF_DIR}/dbsnp_146.hg38.vcf.gz"
-MILLS="${REF_DIR}/Mills_and_1000G_gold_standard.indels.hg38.vcf.gz"
-G1KHC="${REF_DIR}/1000G_phase1.snps.high_confidence.hg38.vcf.gz"
-</code></pre>
-
-  <!-- D) 단일 샘플 예제 -->
-  <h3 class="mt-4">D) 단일 샘플 예제</h3>
-  <pre><button class="btn btn-sm btn-outline-primary copy-btn" onclick="copyCode(this)">Copy</button><code>
-SAMPLE="NP-21"
-
-# 1) MarkDuplicates (Spark 버전: 빠름)
-gatk MarkDuplicatesSpark \
-  -I "${IN}/${SAMPLE}.sorted.bam" \
-  -O "${OUT}/${SAMPLE}.dup.bam" \
-  --metrics-file "${OUT}/${SAMPLE}.dup.metrics.txt" \
-  --conf 'spark.executor.cores='"${THREADS}" \
-  --conf 'spark.local.dir=/tmp' \
-  --create-output-bam-index true
-
-# (대안) Picard MarkDuplicates (단일 스레드/호환성 높음)
-# gatk MarkDuplicates \
-#   -I "${IN}/${SAMPLE}.sorted.bam" \
-#   -O "${OUT}/${SAMPLE}.dup.bam" \
-#   -M "${OUT}/${SAMPLE}.dup.metrics.txt" \
-#   --CREATE_INDEX true
-
-# 2) BaseRecalibrator (리포트 생성)
-gatk BaseRecalibrator \
-  -R "${REF}" \
-  -I "${OUT}/${SAMPLE}.dup.bam" \
-  --known-sites "${DBSNP}" \
-  --known-sites "${MILLS}" \
-  --known-sites "${G1KHC}" \
-  -O "${OUT}/${SAMPLE}.recal.table"
-
-# 3) ApplyBQSR (보정 적용 → 최종 BAM)
-gatk ApplyBQSR \
-  -R "${REF}" \
-  -I "${OUT}/${SAMPLE}.dup.bam" \
-  --bqsr-recal-file "${OUT}/${SAMPLE}.recal.table" \
-  -O "${OUT}/${SAMPLE}.final.bam"
-
-# 인덱스 & QC
-samtools index -@ ${THREADS} "${OUT}/${SAMPLE}.final.bam"
-samtools flagstat -@ ${THREADS} "${OUT}/${SAMPLE}.final.bam" > "${OUT}/${SAMPLE}.final.flagstat.txt"
-</code></pre>
-
-  <!-- E) 옵션 설명 -->
-  <h3 class="mt-4">E) 주요 옵션 설명</h3>
-  <ul>
-    <li><b>MarkDuplicatesSpark</b>: Spark 로컬 모드로 병렬 수행.
-      <code>--metrics-file</code>에 중복 통계가 기록되며, <code>--create-output-bam-index</code>로 자동 색인 생성.</li>
-    <li><b>BaseRecalibrator</b>: 알려진 변이 사이트에서 <i>실제 변이는 오류로 학습하지 않도록</i> 제외하고
-      시스템적 오차 모델을 학습해 <code>recal.table</code> 생성.</li>
-    <li><b>ApplyBQSR</b>: 학습된 보정 테이블을 적용하여 염기 품질(Q) 재계산.</li>
-    <li><b>Known-sites</b>: dbSNP(다양한 SNP), Mills(인델), 1000G high-conf SNP 등(레퍼런스 빌드 일치·<code>.tbi</code> 필수).</li>
-  </ul>
-
-  <!-- F) 배치 실행 -->
-  <h3 class="mt-4">F) 배치 실행 스크립트 (<code>run_postproc.sh</code>)</h3>
-  <p class="note">03단계에서 생성한 <code>aln/*.sorted.bam</code>을 모두 찾아 일괄 처리합니다.</p>
-  <pre><button class="btn btn-sm btn-outline-primary copy-btn" onclick="copyCode(this)">Copy</button><code>
-#!/usr/bin/env bash
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Step 04 · 중복 표시·BQSR와 최종 QC | WGS · Kang's Bioinformatics</title><meta name="description" content="검체 두 개의 평균 깊이가 같으면 같은 품질일까요? MarkDuplicates · BQSR · coverage"><link rel="canonical" href="https://kangjunho.github.io/Kangsin/wgs/04_postproc.html"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"><link rel="stylesheet" href="../assets/css/common-layout.css"><link rel="stylesheet" href="tutorial.css?v=20270102"><script defer src="../assets/js/analytics.js"></script><script defer src="../assets/js/common-layout.js"></script></head><body><nav id="kang-site-nav" aria-label="Main navigation"><div class="ks-inner"><div class="ks-links ks-open"><a href="../index.html">Home</a> <a href="../about.html">About</a>  <a href="../publications.html">Publications</a> <a href="../research-code.html">Research &amp; Code</a> <a href="../e-learning.html">E-learning</a> <a href="../bioinformatics-analysis.html">Bioinformatics Analysis</a> <a href="../contact.html">Contact</a></div></div></nav><main class="container"><div class="wtop"><a href="index.html">← WGS Tutorial</a><a href="index.html#branches">분석 경로 보기</a></div><header><div class="step-badge">STEP 04 / 09　 ·　 공통 전처리</div><h1>중복 표시·BQSR와 최종 QC</h1><p>MarkDuplicates · BQSR · coverage</p></header>
+<div class="wlinks"><a href="#theory">이론</a><a href="#practice">실습</a><a href="#review">결과 점검</a></div>
+<section id="theory"><div class="part-title">Part 1. Theoretical Background</div><h2>검체 두 개의 평균 깊이가 같으면 같은 품질일까요?</h2><p>평균 30×인 두 검체를 가정합니다. 모든 위치가 30×인 검체와 절반이 60×, 나머지가 0×인 검체의 평균은 같습니다. 그러나 20× 이상인 위치의 비율은 100%와 50%입니다. 관심 위치가 평가 가능한지 판단하려면 평균과 분포를 함께 봅니다.</p><h3>중복은 왜 표시만 할까요?</h3><p>같은 원본 조각이 여러 번 읽힌 경우 독립적인 증거로 반복 집계하면 변이 지지도가 부풀 수 있습니다. MarkDuplicates는 정렬 좌표와 mate 정보를 이용해 중복 후보에 FLAG 0x400을 표시합니다. 라이브러리별 PERCENT_DUPLICATION과 추정 복잡도를 확인하세요. UMI 자료는 별도 처리 기준이 필요합니다.</p><h3>BQSR이 바꾸는 값</h3><p>BaseRecalibrator는 알려진 변이 위치를 제외하고 읽기 그룹, 보고된 품질, 염기 문맥과 주기에 따른 오류 경향을 학습합니다. ApplyBQSR은 이를 이용해 염기 품질 점수를 조정합니다. 염기 자체나 매핑 위치는 바꾸지 않습니다. 전후 표로 보고 품질과 관측 오류의 차이가 줄었는지 봅니다.</p><h3>분기 전 마지막 점검</h3><p>정상과 종양의 독립적인 공통 SNP 지문을 비교하고 오염도도 별도로 확인합니다. 이름이 맞아도 환자가 바뀔 수 있습니다. 종양의 LOH와 정상 혼입이 지표를 흔들 수 있어 불일치 시 원시 기록까지 추적합니다. 이 확인은 아래 전처리 스크립트가 자동 수행하지 않습니다.</p><h3>같은 평균 깊이, 다른 평가 범위</h3><label for="depth">최소 깊이 <b id="floor">20</b>×</label><input class="form-range" type="range" min="1" max="60" value="20" id="depth"><div class="pair"><figure><div class="meter"><i style="height:50%">30</i><i style="height:50%">30</i><i style="height:50%">30</i><i style="height:50%">30</i><i style="height:50%">30</i><i style="height:50%">30</i></div><figcaption>검체 A · 여섯 곳 모두 30×</figcaption></figure><figure><div class="meter"><i style="height:100%">60</i><i style="height:100%">60</i><i style="height:100%">60</i><i style="height:0%"></i><i style="height:0%"></i><i style="height:0%"></i></div><figcaption>검체 B · 60× 세 곳, 0× 세 곳</figcaption></figure></div><output id="breadth" class="tip d-block">20× 이상인 위치 · A 100% / B 50%</output><p>슬라이더를 31×로 옮겨 보세요. 질문이 바뀌면 기준을 충족하는 위치의 비율도 달라집니다. 여섯 위치를 동일 가중치로 둔 모의 예입니다.</p><script>document.getElementById('depth').oninput=function(){let t=Number(this.value);document.getElementById('floor').textContent=t;document.getElementById('breadth').textContent=t+'× 이상인 위치 · A '+(t<=30?100:0)+'% / B 50%'}</script></section>
+<section id="practice"><div class="part-title">Part 2. Hands-on Practice</div><h2>MarkDuplicates · BQSR · coverage</h2><p>AnalyzeCovariates에는 R과 해당 GATK 버전이 요구하는 패키지가 필요합니다. 깊이 예시는 10만 위치의 작은 구간입니다. samtools depth의 -q는 최소 염기 품질, -Q는 최소 매핑 품질입니다. -s로 겹치는 mate 중복 집계를 제한하고 0× 위치도 포함합니다. 전체 게놈 판정은 동일한 평가 가능 영역을 두 검체에 적용해 별도로 집계하세요.</p><div class="warn"><b>실행 전</b>　Step 03의 준비 사항을 확인합니다. 프로젝트 루트에서 새 Bash 세션을 사용하고 환경과 입력 경로를 확인하세요. 이미 결과가 있다면 별도 작업 폴더를 사용하세요.</div><div class="copybar"><span>Bash · 1</span><button type="button">복사</button></div><pre tabindex="0"><code>set -e
+conda activate wgs_lab
 set -euo pipefail
-
-THREADS=20
-REF_DIR="/home/kang/raw_data/gatk_bundle/v0"
-REF="${REF_DIR}/Homo_sapiens_assembly38.fasta"
-
-IN="/home/kang/God_Nas/WGS_2nd/aln"
-OUT="/home/kang/God_Nas/WGS_2nd/postproc"
-mkdir -p "${OUT}"
-
-DBSNP="${REF_DIR}/dbsnp_146.hg38.vcf.gz"
-MILLS="${REF_DIR}/Mills_and_1000G_gold_standard.indels.hg38.vcf.gz"
-G1KHC="${REF_DIR}/1000G_phase1.snps.high_confidence.hg38.vcf.gz"
-
-shopt -s nullglob
-for BAM in "${IN}"/*.sorted.bam; do
-  SAMPLE="$(basename "${BAM}" .sorted.bam)"
-  echo "[POSTPROC] ${SAMPLE}"
-
-  gatk MarkDuplicatesSpark \
-    -I "${BAM}" \
-    -O "${OUT}/${SAMPLE}.dup.bam" \
-    --metrics-file "${OUT}/${SAMPLE}.dup.metrics.txt" \
-    --conf 'spark.executor.cores='"${THREADS}" \
-    --conf 'spark.local.dir=/tmp' \
-    --create-output-bam-index true
-
-  gatk BaseRecalibrator \
-    -R "${REF}" \
-    -I "${OUT}/${SAMPLE}.dup.bam" \
-    --known-sites "${DBSNP}" \
-    --known-sites "${MILLS}" \
-    --known-sites "${G1KHC}" \
-    -O "${OUT}/${SAMPLE}.recal.table"
-
-  gatk ApplyBQSR \
-    -R "${REF}" \
-    -I "${OUT}/${SAMPLE}.dup.bam" \
-    --bqsr-recal-file "${OUT}/${SAMPLE}.recal.table" \
-    -O "${OUT}/${SAMPLE}.final.bam"
-
-  samtools index -@ ${THREADS} "${OUT}/${SAMPLE}.final.bam"
-  samtools flagstat -@ ${THREADS} "${OUT}/${SAMPLE}.final.bam" > "${OUT}/${SAMPLE}.final.flagstat.txt"
+# AnalyzeCovariates 그래프에는 R 및 GATK용 R 패키지가 필요합니다.
+for s in Case01_T Case01_N; do
+  gatk MarkDuplicates -I "aln/$s.sorted.bam" -O "post/$s.mark.bam" \
+    -M "qc/$s.dup.txt" --CREATE_INDEX true
+  gatk BaseRecalibrator -R ref/genome.fa -I "post/$s.mark.bam" \
+    --known-sites ref/known.vcf.gz -O "qc/$s.before.table"
+  gatk ApplyBQSR -R ref/genome.fa -I "post/$s.mark.bam" \
+    --bqsr-recal-file "qc/$s.before.table" -O "post/$s.final.bam"
+  b="post/$s.final.bam"
+  samtools quickcheck -v "$b"
+  samtools index "$b"
+  samtools flagstat "$b" &gt; "qc/$s.final.flagstat.txt"
+  gatk BaseRecalibrator -R ref/genome.fa -I "$b" \
+    --known-sites ref/known.vcf.gz -O "qc/$s.after.table"
+  gatk AnalyzeCovariates -before "qc/$s.before.table" -after "qc/$s.after.table" \
+    -plots "qc/$s.recal.pdf"
+  # 예시 영역만 평가. GRCh38 chr1 명칭 확인
+  samtools depth -aa -s -q 20 -Q 20 -r chr1:1000001-1100000 "$b" | \
+    awk '{n++; sum+=$3; if($3&gt;=20) ok++} END{if(n!=100000) exit 1; print n, sum/n, 100*ok/n}' &gt; "qc/$s.region.txt"
 done
-
-echo "All done. Final BAMs in: ${OUT}"
-</code></pre>
-
-  <!-- 요약 카드 -->
-  <section class="mt-4">
-    <div class="card border-primary">
-      <div class="card-header bg-primary text-white fw-bold">요약</div>
-      <div class="card-body">
-        <ul class="mb-3">
-          <li><b>MarkDuplicates</b>로 PCR/광학적 중복을 마킹, <b>BQSR</b>로 체계적 품질 오차를 보정.</li>
-          <li>입력: <code>sorted.bam</code> → 출력: <code>dup.bam</code> → <code>final.bam</code>(+<code>.bai</code>).</li>
-          <li>Known-sites는 레퍼런스 빌드 일치와 <code>.tbi</code> 인덱스 필요.</li>
-          <li>BQSR은 <span class="math">p_emp, Q_emp</span> 기반의 <b>확률적 보정</b>이며 known sites는 오류 집계에서 제외하는 <b>마스크</b>.</li>
-          <li>QC: <code>*.dup.metrics.txt</code>·<code>flagstat</code>로 중복률/매핑 요약 확인.</li>
-        </ul>
-        <div class="d-flex flex-wrap gap-2">
-          <a class="btn btn-outline-secondary" href="03_alignment.html">← Back: Alignment</a>
-          <a class="btn btn-primary" href="05_variant_calling.html">Next: Variant Calling →</a>
-          <a class="btn btn-link" href="https://gatk.broadinstitute.org/hc/en-us/articles/360035890811-Resource-bundle" target="_blank" rel="noopener">GATK Resource Bundle ↗</a>
-          <a class="btn btn-link" href="https://gatk.broadinstitute.org/hc/en-us/categories/360002369672-Tools-Index" target="_blank" rel="noopener">GATK Tools Docs ↗</a>
-        </div>
-      </div>
-    </div>
-  </section>
-</div>
-
-
-<footer id="kang-site-footer"><div class="ks-inner"><div><strong>Kang's Bioinformatics</strong></div><div class="ks-links"><a href="../index.html">Home</a> <a href="../about.html">About</a>  <a href="../publications.html">Publications</a> <a href="../research-code.html">Research &amp; Code</a> <a href="../e-learning.html">E-learning</a> <a href="../bioinformatics-analysis.html">Bioinformatics Analysis</a> <a href="../contact.html">Contact</a></div></div></footer>
-</body></html>
+multiqc qc -o qc/summary</code></pre></section>
+<section id="review"><div class="part-title">Part 3. Results &amp; QC</div><h2>결과에서 확인할 것</h2><div class="wide"><table><thead><tr><th>항목</th><th>파일 또는 예시</th><th>판단과 다음 조치</th></tr></thead><tbody><tr><td>중복 35%</td><td>표시 전 깊이만 높음</td><td>중복 제외 후 실제 깊이와 라이브러리 복잡도를 먼저 봅니다.</td></tr><tr><td>정상만 저심도</td><td>종양 50×, 정상 3×인 위치</td><td>정상에서 변이가 안 보인다는 근거가 약합니다. 체세포로 확정하지 않습니다.</td></tr><tr><td>지문 불일치</td><td>샘플 시트는 일치</td><td>호출을 보류하고 시료와 파일 이력을 재확인합니다.</td></tr><tr><td>보정 전후</td><td>특정 cycle에 큰 잔차</td><td>RG, known sites, reference 버전과 원래의 주기별 품질을 확인합니다.</td></tr></tbody></table></div><h3>이해도 확인</h3><details class="tip"><summary>CNV를 보려면 Mutect2가 끝날 때까지 기다려야 할까요?</summary><p>복제 수 분석에는 정렬 자료와 구간별 카운트가 필요합니다. 체세포 SNV의 PASS 목록을 기다릴 필요가 없습니다.</p></details><div class="wlinks"><a href="https://gatk.broadinstitute.org/hc/en-us/articles/360040097532-BaseRecalibrator">공식 문서 ↗</a><a href="https://github.com/kangjunho/Kangsin/blob/763564a873a6662c579370ca41244c8bdb7cd538/wgs/04_postproc.html">이전 강의 원본 · 배치 예제 등</a></div></section><section id="branches"><div class="part-title">ANALYSIS TRACKS　 /　 분석 목적 선택</div><h2>같은 BAM에서 네 가지 질문으로</h2><p>04까지 마친 뒤 필요한 경로를 선택합니다. 05와 06만 순서대로 이어집니다. 07~09는 각각 04의 결과에서 시작합니다.</p><div class="wgrid"><a class="branch" href="05_variant_calling.html"><small>STEP 05　/　A · 체세포</small><b>체세포 SNV와 짧은 삽입·결실</b><span>Mutect2 · filtered VCF</span></a><a class="branch" href="06_annotation.html"><small>STEP 06　/　A · 주석</small><b>주석과 MAF 해석</b><span>Funcotator · VCF → MAF</span></a><a class="branch" href="07_copy_number.html"><small>STEP 07　/　B · CNV</small><b>체세포 복제 수 변이 분석</b><span>GATK CNV · counts → segments</span></a><a class="branch" href="08_structural_variants.html"><small>STEP 08　/　C · SV</small><b>구조 변이와 절단점</b><span>DELLY · paired BCF</span></a><a class="branch" href="09_germline.html"><small>STEP 09　/　D · 정상</small><b>생식세포 변이와 gVCF</b><span>HaplotypeCaller · gVCF → VCF</span></a></div></section><div class="wtop"><a href="03_alignment.html">← Step 03</a><a href="index.html">전체 목차</a><a href="index.html#branches">분석 경로 선택 →</a></div></main><footer id="kang-site-footer"><div class="ks-inner"><div><strong>Kang's Bioinformatics</strong></div><div class="ks-links"><a href="../index.html">Home</a> <a href="../about.html">About</a>  <a href="../publications.html">Publications</a> <a href="../research-code.html">Research &amp; Code</a> <a href="../e-learning.html">E-learning</a> <a href="../bioinformatics-analysis.html">Bioinformatics Analysis</a> <a href="../contact.html">Contact</a></div></div></footer><script>document.querySelectorAll('.copybar button').forEach(b=>b.onclick=async()=>{const e=b.parentNode.nextElementSibling;try{await navigator.clipboard.writeText(e.textContent);b.textContent='복사 완료'}catch{const r=document.createRange();r.selectNodeContents(e);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='선택됨 · Ctrl+C'}setTimeout(()=>b.textContent='복사',2000)})</script></body></html>

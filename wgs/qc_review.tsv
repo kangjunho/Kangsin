@@ -1,0 +1,3 @@
+sample_id	pair_check	Q30_R1_pct	Q30_R2_pct	adapter	trim	mapped_pct	proper_pair_pct	duplicate_pct	region	mean_depth	breadth_20x_pct	identity	contamination	decision	notes
+Case01_T	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	PENDING	NA
+Case01_N	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	PENDING	NA
